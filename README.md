@@ -2,9 +2,9 @@
 
 Aastha (আস্থা) is an Android-first app that helps a family keep a parent's long-term medicine routine on time in urban Bangladesh. Product design case study by Ahasanul Karim Khan.
 
-[Read the Behance case study](https://www.behance.net/gallery/257966521/Aastha-Family-Care-App-UX-Case-Study)
+[Open the live HTML case study](https://ahasanulkarimkhan-uiux.github.io/aastha-product-design/) · [Read the Behance case study](https://www.behance.net/gallery/257966521/Aastha-Family-Care-App-UX-Case-Study)
 
-![Aastha cover: a shared care app for a parent's medicines, with the Home screen on an Android phone](assets/aastha-cover.jpg)
+[![Aastha cover: a shared care app for a parent's medicines, with the Home screen on an Android phone](assets/aastha-cover.jpg)](https://ahasanulkarimkhan-uiux.github.io/aastha-product-design/)
 
 ## The problem
 

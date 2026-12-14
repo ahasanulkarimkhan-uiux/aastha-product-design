@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Aastha | Family Care App UX Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B1530; --ink-2:#16224A; --cobalt:#2457C5; --bright:#3D7BFF; --tint:#EAF0FD; --paper:#FFFFFF;
+  --text:#17243A; --muted:#526078; --line:#D9E1F2; --on-dark:#A9B7DA; --line-dark:#2A3A6B;
+  --font:'Figtree','Noto Sans Bengali',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#cfd5e4;font-family:var(--font);color:var(--text);-webkit-font-smoothing:antialiased}
+.board{width:1440px;margin:0 auto 24px;position:relative;overflow:hidden}
+.in{padding:0 96px}
+.label{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.bn{font-family:'Noto Sans Bengali','Figtree',sans-serif}
+
+/* 1 COVER */
+.b1{height:1000px;background:var(--ink);color:#fff}
+.b1 .photo{position:absolute;right:0;top:0;width:780px;height:1000px;background:url(assets/c2-cover-tilted.jpg) -130px -190px/1000px auto no-repeat}
+.b1 .fade{position:absolute;right:0;top:0;width:780px;height:1000px;background:linear-gradient(90deg,var(--ink) 0%,rgba(11,21,48,0) 30%)}
+.b1 .top{position:absolute;left:96px;top:64px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:22px}
+.b1 .top img{width:44px;height:44px;border-radius:12px}
+.b1 h1{position:absolute;left:96px;top:190px;font-size:104px;line-height:1.02;font-weight:800;letter-spacing:-.02em;width:760px}
+.b1 h1 em{font-style:normal;color:var(--bright)}
+.b1 .lede{position:absolute;left:96px;top:640px;width:520px;font-size:21px;line-height:1.6;color:var(--on-dark)}
+.b1 .meta{position:absolute;left:96px;right:96px;bottom:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;border-top:1px solid var(--line-dark);padding-top:28px}
+.b1 .meta .label{color:var(--on-dark);font-size:12px}
+.b1 .meta b{display:block;margin-top:10px;font-size:20px;font-weight:600}
+
+/* 2 OVERVIEW */
+.b2{background:var(--paper);padding:120px 0}
+.b2 .label{color:var(--cobalt)}
+.b2 .top{display:grid;grid-template-columns:1.15fr 1fr;gap:96px;align-items:start}
+.b2 h2{font-size:56px;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-top:20px}
+.b2 h2 span{color:var(--cobalt)}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.facts div{padding:20px 0;border-bottom:1px solid var(--line)}
+.facts div:nth-child(odd){padding-right:24px}
+.facts .label{color:var(--muted);font-size:12px}
+.facts b{display:block;margin-top:8px;font-size:20px;font-weight:600;color:var(--ink);line-height:1.35}
+.tools{margin-top:88px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tools .label{color:var(--muted);margin-right:12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-size:17px;font-weight:600;color:var(--ink);background:#fff}
+.chip small{font-weight:500;color:var(--muted);margin-left:8px;font-size:14px}
+.process{margin-top:96px;display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:2px solid var(--ink)}
+.process div{padding:24px 20px 0 0}
+.process .n{font-size:14px;font-weight:600;color:var(--cobalt);letter-spacing:.1em}
+.process h3{font-size:22px;font-weight:700;margin-top:14px;color:var(--ink)}
+.process p{font-size:15px;line-height:1.55;color:var(--muted);margin-top:8px}
+
+/* 3 PROBLEM */
+.b3{height:1180px;background:var(--tint)}
+.b3 .photo{position:absolute;left:0;top:0;width:720px;height:1180px;object-fit:cover;object-position:38% 40%}
+.b3 .copy{position:absolute;left:800px;right:96px;top:112px}
+.b3 .label{color:var(--cobalt)}
+.b3 h2{font-size:52px;line-height:1.08;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-top:20px}
+.b3 h2 span{color:var(--cobalt)}
+.b3 .intro{font-size:19px;line-height:1.65;color:var(--muted);margin-top:24px;max-width:520px}
+.gaps{margin-top:56px;display:grid;gap:0;border-top:2px solid var(--ink)}
+.gap{display:grid;grid-template-columns:56px 1fr;padding:26px 0;border-bottom:1px solid #C5D0EA}
+.gap .n{font-size:14px;font-weight:600;color:var(--cobalt);letter-spacing:.1em;padding-top:6px}
+.gap h3{font-size:26px;font-weight:700;color:var(--ink)}
+.gap h3 .bn{font-size:18px;font-weight:600;color:var(--muted);margin-left:12px}
+.gap p{font-size:17px;line-height:1.6;color:var(--muted);margin-top:8px;max-width:520px}
+
+/* 4 RESEARCH */
+.b4{background:var(--ink);color:#fff;padding:120px 0}
+.b4 .label{color:var(--on-dark)}
+.b4 h2{font-size:64px;line-height:1.06;font-weight:800;letter-spacing:-.02em;margin-top:20px;max-width:900px}
+.b4 h2 span{color:var(--bright)}
+.stats{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-dark)}
+.stats div{padding:28px 0 0}
+.stats b{display:block;font-size:72px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.stats span{display:block;margin-top:12px;font-size:17px;color:var(--on-dark);max-width:300px;line-height:1.5}
+.ins{margin-top:88px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.ins .c{border-top:2px solid var(--bright);padding-top:22px}
+.ins .n{font-size:14px;font-weight:600;color:var(--bright);letter-spacing:.1em}
+.ins h3{font-size:24px;font-weight:700;margin-top:14px;line-height:1.2}
+.ins h3 .bn{display:block;font-size:17px;font-weight:600;color:var(--on-dark);margin-top:6px}
+.ins p{font-size:16px;line-height:1.6;color:var(--on-dark);margin-top:14px}
+.quote{margin-top:96px;background:var(--ink-2);border-radius:16px;padding:56px 64px;display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center}
+.quote q{font-size:34px;line-height:1.35;font-weight:600;quotes:none;text-wrap:balance}
+.quote cite{display:block;margin-top:22px;font-style:normal;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark);font-weight:600}
+.quote .bn{font-size:24px;line-height:1.7;color:var(--on-dark)}
+
+/* ---------- shared extras ---------- */
+.light{background:#fff}.tint{background:var(--tint)}.dark{background:var(--ink);color:#fff}
+.sec{padding:112px 0}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cobalt)}
+.dark .eyebrow{color:var(--on-dark)}
+.hd{font-size:60px;line-height:1.07;font-weight:800;letter-spacing:-.02em;margin-top:18px;max-width:960px;color:var(--ink)}
+.hd span{color:var(--cobalt)}
+.dark .hd{color:#fff}.dark .hd span{color:var(--bright)}
+.sub{font-size:19px;line-height:1.65;color:var(--muted);max-width:620px;margin-top:22px}
+.dark .sub{color:var(--on-dark)}
+
+/* 5 personas */
+.pcards{margin-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.pc{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:start}
+.pc img{width:300px;height:375px;object-fit:cover;border-radius:16px;display:block}
+.pc .role{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.pc h3{font-size:34px;font-weight:800;margin-top:8px;color:var(--ink);letter-spacing:-.01em}
+.pc h3 small{font-size:20px;font-weight:600;color:var(--muted);margin-left:8px}
+.pc q{display:block;margin-top:16px;font-size:19px;line-height:1.5;font-weight:600;color:var(--ink);quotes:none}
+.pc .bnq{margin-top:8px;font-size:16px;line-height:1.7;color:var(--muted)}
+.pc dl{margin-top:22px;border-top:2px solid var(--ink)}
+.pc dl div{padding:12px 0;border-bottom:1px solid var(--line)}
+.pc dt{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pc dd{margin-top:5px;font-size:16px;line-height:1.5;color:var(--text)}
+.strip{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.strip div{padding:26px 28px 0 0;font-size:17px;line-height:1.55;color:var(--muted)}
+.strip b{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
+
+/* 6 moscow */
+.mos{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.mc{background:#fff;border-radius:14px;padding:28px 24px 24px;border:1px solid var(--line)}
+.mc .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.mc .pct{font-size:44px;font-weight:800;margin-top:18px;color:var(--ink);letter-spacing:-.02em}
+.mc .pct small{font-size:15px;font-weight:600;color:var(--muted);margin-left:6px}
+.mc ul{list-style:none;margin-top:18px;border-top:1px solid var(--line)}
+.mc li{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.45;font-weight:600;color:var(--ink)}
+.mc li span{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:3px}
+.t-must{background:var(--cobalt);color:#fff}.t-should{background:var(--tint);color:var(--cobalt)}.t-could{background:#EEF1F6;color:var(--muted)}.t-wont{background:#fff;color:var(--muted);border:1px solid var(--line)}
+
+/* 7 matrix */
+.mx{margin-top:56px}
+.mxr{display:grid;grid-template-columns:2.2fr 1fr 2.4fr 1fr 1.5fr;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line-dark)}
+.mxr.h{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark);padding-bottom:12px;border-bottom:2px solid var(--bright)}
+.mxr .f{font-size:19px;font-weight:600;line-height:1.3}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--ink-2);color:#fff}
+.pill.m{background:var(--bright);color:#fff}
+.bar{height:12px;border-radius:6px;background:var(--bright);min-width:6px}
+.score{font-size:15px;font-weight:700;margin-top:6px}
+.dec{font-size:15px;color:var(--on-dark);line-height:1.4}
+.note{margin-top:40px;font-size:18px;line-height:1.6;color:var(--on-dark);max-width:880px}
+.note b{color:#fff}
+
+/* 8 IA / flow */
+.lane{margin-top:56px;border-top:2px solid var(--ink);padding-top:28px}
+.lane h3{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.steps{margin-top:22px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:14px}
+.st{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 18px;min-height:150px;position:relative}
+.st .k{font-size:12px;font-weight:600;color:var(--cobalt);letter-spacing:.1em}
+.st b{display:block;margin-top:10px;font-size:19px;color:var(--ink);line-height:1.25}
+.st p{margin-top:8px;font-size:14px;line-height:1.5;color:var(--muted)}
+.st.alert{background:#FFF0F0;border-color:#F2C9CC}.st.alert .k{color:#A8071A}
+.st.wait{background:#FFF5DF;border-color:#EBD9AE}.st.wait .k{color:#825000}
+.st.ok{background:var(--tint);border-color:#C5D3F2}
+.arrow{position:absolute;right:-12px;top:50%;width:10px;height:10px;border-top:2px solid var(--cobalt);border-right:2px solid var(--cobalt);transform:translateY(-50%) rotate(45deg);z-index:2}
+.tabs3{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.tb{border-top:2px solid var(--ink);padding-top:20px}
+.tb h3{font-size:22px;color:var(--ink)}.tb p{font-size:16px;line-height:1.6;color:var(--muted);margin-top:8px}
+
+/* 9 design system */
+.sw{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.swc{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.swc i{display:block;height:92px}
+.swc div{padding:14px 16px}
+.swc b{font-size:16px;color:var(--ink)}.swc span{display:block;font-size:14px;color:var(--muted);margin-top:3px;line-height:1.4}
+.swc code{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--cobalt)}
+.dsr{margin-top:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+.type{border-top:2px solid var(--ink)}
+.type div{padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.type span{font-size:13px;color:var(--muted)}
+.rule{border-top:2px solid var(--ink)}
+.rule div{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:17px;color:var(--ink)}
+.rule b{color:var(--cobalt)}
+.touch{display:flex;gap:28px;align-items:flex-end;margin-top:26px}
+.touch i{display:block;border-radius:8px;background:var(--cobalt);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+
+/* 10 gallery */
+.gal{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:56px 40px}
+.gi img{display:block;width:100%;border-radius:28px;border:1px solid var(--line);box-shadow:0 18px 36px rgba(23,36,58,.10)}
+.gi b{display:block;margin-top:22px;font-size:20px;color:var(--ink)}
+.gi span{display:block;margin-top:6px;font-size:16px;line-height:1.55;color:var(--muted)}
+
+/* 11 patient mode */
+.tl{margin-top:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px;position:relative}
+.tl .at{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark);display:flex;align-items:center;gap:14px}
+.tl .at:after{content:"";height:1px;background:var(--line-dark);flex:1}
+.tl img{display:block;width:100%;margin-top:24px;border-radius:28px;border:1px solid var(--line-dark)}
+.tl b{display:block;margin-top:22px;font-size:22px}
+.tl p{margin-top:8px;font-size:16px;line-height:1.6;color:var(--on-dark)}
+
+/* 12 bilingual */
+.bi{margin-top:64px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px;align-items:start}
+.bi img{display:block;width:100%;border-radius:28px;border:1px solid var(--line);box-shadow:0 18px 36px rgba(23,36,58,.10)}
+.bi .cap{margin-top:18px;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.bi ul{list-style:none;border-top:2px solid var(--ink)}
+.bi li{padding:20px 0;border-bottom:1px solid #C5D0EA;font-size:17px;line-height:1.55;color:var(--muted)}
+.bi li b{display:block;font-size:20px;color:var(--ink);margin-bottom:4px}
+
+/* 13 bmc */
+.bmc{margin-top:56px;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:auto auto auto;gap:14px}
+.bk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 22px 24px}
+.bk h3{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.bk p{margin-top:12px;font-size:16px;line-height:1.55;color:var(--text)}
+.bk.vp{background:var(--cobalt);border-color:var(--cobalt)}.bk.vp h3{color:#CFE0FF}.bk.vp p{color:#fff;font-size:18px;font-weight:600}
+.bk.rv{background:var(--ink);border-color:var(--ink)}.bk.rv h3{color:var(--on-dark)}.bk.rv p{color:#fff}
+.g-kp{grid-column:1/3;grid-row:1/3}.g-ka{grid-column:3/5;grid-row:1}.g-vp{grid-column:5/7;grid-row:1/3}.g-cr{grid-column:7/9;grid-row:1}.g-cs{grid-column:9/11;grid-row:1/3}
+.g-kr{grid-column:3/5;grid-row:2}.g-ch{grid-column:7/9;grid-row:2}.g-co{grid-column:1/6;grid-row:3}.g-rv{grid-column:6/11;grid-row:3}
+
+/* 14 value + revenue */
+.two{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.two h3.col{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt);padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.cell{padding:20px 0;border-bottom:1px solid #C5D0EA}
+.cell small{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cell p{margin-top:7px;font-size:17px;line-height:1.55;color:var(--text)}
+.price{margin-top:6px;display:flex;gap:40px;align-items:baseline}
+.price b{font-size:44px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.price b small{font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:6px;display:inline;text-transform:none}
+
+/* 15 finance */
+.big{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-dark)}
+.big div{padding:28px 24px 0 0}
+.big b{display:block;font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.big b small{font-size:20px;font-weight:600;color:var(--on-dark);margin-left:6px;letter-spacing:0}
+.big span{display:block;margin-top:12px;font-size:16px;line-height:1.5;color:var(--on-dark);max-width:240px}
+.fin{margin-top:88px;display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.fin h3{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark);padding-bottom:14px;border-bottom:2px solid var(--bright)}
+.fr{display:grid;grid-template-columns:1fr auto;gap:20px;padding:15px 0;border-bottom:1px solid var(--line-dark);font-size:17px}
+.fr b{font-weight:700}
+.fr .bb{grid-column:1/3;height:8px;border-radius:4px;background:var(--bright);margin-top:-4px}
+.src{margin-top:56px;border-top:2px solid var(--bright)}
+.src .fr{grid-template-columns:2fr 1.1fr 2.4fr;font-size:16px}
+.src .fr span{color:var(--on-dark);font-size:15px;line-height:1.4}
+
+/* 16 roadmap */
+.rm{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.rc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 24px}
+.rc .when{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.rc h3{font-size:26px;font-weight:800;margin-top:10px;color:var(--ink);letter-spacing:-.01em}
+.rc ul{list-style:none;margin-top:18px;border-top:1px solid var(--line)}
+.rc li{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.45;color:var(--text)}
+.rc.now{background:var(--cobalt);border-color:var(--cobalt);color:#fff}.rc.now .when{color:#CFE0FF}.rc.now h3{color:#fff}.rc.now ul,.rc.now li{border-color:rgba(255,255,255,.25);color:#fff}
+.rc.park{background:transparent;border-style:dashed}
+
+/* 17 close */
+.kp{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.kp div{padding:26px 24px 0 0}
+.kp b{display:block;font-size:48px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.kp span{display:block;margin-top:10px;font-size:16px;line-height:1.5;color:var(--muted);max-width:240px}
+.close{position:relative;height:880px;background:#CBD0D6;color:var(--ink)}
+.close .shot{position:absolute;right:0;top:0;width:900px;height:880px;background:url(assets/c5-two-phones.jpg) 40% 62%/900px auto no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 28%);mask-image:linear-gradient(90deg,transparent 0%,#000 28%)}
+.close h2{position:absolute;left:96px;top:200px;width:560px;font-size:68px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.close h2 span{color:var(--cobalt)}
+.close p{position:absolute;left:96px;top:520px;width:480px;font-size:20px;line-height:1.6;color:#3B4A66}
+.close .who{position:absolute;left:96px;bottom:72px;font-size:16px;color:#3B4A66;line-height:1.6}
+.close .who b{display:block;color:var(--ink);font-size:20px}
+.foot{position:absolute;left:96px;width:700px;bottom:24px;font-size:12px;line-height:1.5;color:#3B4A66}
+
+
+/* ===== v2 additions ===== */
+.mist{background:#F3F6FC}
+.grow{display:grid;grid-template-columns:1.25fr 1fr;gap:80px;align-items:end}
+.grow .sub{margin-top:0}
+.ph{--w:260px;display:block;position:relative;width:var(--w);padding:calc(var(--w)*.007);border-radius:calc(var(--w)*.105);background:linear-gradient(160deg,#9AA0A8 0%,#51555C 35%,#8E939A 70%,#4A4E55 100%);box-shadow:0 34px 44px -26px rgba(11,21,48,.5)}
+.aw{position:absolute;left:calc(var(--w)*.3207);top:calc(var(--w)*.155);transform:translateY(-50%);font-style:normal;font-weight:600;font-size:calc(var(--w)*.0407);color:#526078;line-height:1;pointer-events:none}
+.wf{position:relative}.wf .aw{left:31.4%;top:6.4%;font-size:calc(var(--w)*.0417);color:#6b6b6b}
+.ph img{display:block;width:100%;height:auto;box-sizing:border-box;border:calc(var(--w)*.011) solid #050608;border-radius:calc(var(--w)*.099);background:#050608}
+.ph::after{content:"";position:absolute;top:calc(var(--w)*.04);left:50%;width:calc(var(--w)*.03);height:calc(var(--w)*.03);margin-left:calc(var(--w)*-.015);border-radius:50%;background:#050608;box-shadow:0 0 0 calc(var(--w)*.003) #12151a}
+.ph::before{content:"";position:absolute;right:calc(var(--w)*-.007);top:22%;width:calc(var(--w)*.012);height:12%;background:#6C7178;border-radius:0 2px 2px 0;box-shadow:0 calc(var(--w)*.2) 0 #6C7178}
+.prow{margin-top:72px;display:flex;gap:40px;align-items:flex-start;justify-content:center}
+.pcell{display:flex;flex-direction:column;width:var(--w,260px)}
+.pcap{margin-top:26px}
+.pcap b{display:block;font-size:19px;line-height:1.25;font-weight:700;color:var(--ink)}
+.pcap span{display:block;margin-top:8px;font-size:15px;line-height:1.55;color:var(--muted)}
+.dark .pcap b{color:#fff}.dark .pcap span{color:var(--on-dark)}
+.pcap .tg{display:inline-block;margin-bottom:10px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.dark .pcap .tg{color:var(--bright)}
+.lift1{margin-top:56px}.lift2{margin-top:112px}.lift0{margin-top:0}
+
+/* wireframes */
+.wf{--w:262px;display:block;width:var(--w);background:#fff;border:2px solid #AEB5C2;border-radius:22px;overflow:hidden}
+.wf img{display:block;width:100%;height:auto}
+.wgrid{margin-top:64px;display:grid;grid-template-columns:repeat(4,262px);justify-content:space-between;row-gap:64px}
+.wcap{margin-top:16px;width:262px}
+.wcap b{display:block;font-size:17px;font-weight:700;color:var(--ink)}
+.wcap span{display:block;margin-top:5px;font-size:14px;line-height:1.5;color:var(--muted)}
+.wnote{display:flex;flex-direction:column;justify-content:flex-start;border-top:2px solid var(--ink);padding-top:22px;width:262px}
+.wnote h3{font-size:22px;font-weight:800;color:var(--ink);line-height:1.2}
+.wnote ul{list-style:none;margin-top:16px}
+.wnote li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--muted)}
+.wnote li b{color:var(--ink)}
+
+/* wire to ui */
+.w2u{margin-top:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.w2c .pair{display:flex;align-items:center;gap:16px}
+.w2c .pair .wf{--w:166px;border-radius:16px;border-width:1.5px}
+.w2c .pair .ph{--w:178px}
+.w2c .ar{flex:0 0 22px;height:22px;border-top:2px solid var(--cobalt);border-right:2px solid var(--cobalt);transform:rotate(45deg) scale(.7);margin-left:-6px;margin-right:-2px}
+.w2c h3{margin-top:30px;font-size:22px;font-weight:800;color:var(--ink)}
+.w2c ul{list-style:none;margin-top:12px;border-top:2px solid var(--ink)}
+.w2c li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--muted)}
+.w2c li b{color:var(--ink)}
+
+/* interlude */
+.int{display:grid;grid-template-columns:1fr 640px;height:820px}
+.int .t{background:var(--ink);color:#fff;padding:0 96px;display:flex;flex-direction:column;justify-content:center}
+.int .t q{display:block;font-size:56px;line-height:1.1;font-weight:800;letter-spacing:-.02em;quotes:none;text-wrap:balance}
+.int .t q span{color:var(--bright)}
+.int .t p{margin-top:32px;font-size:20px;line-height:1.6;color:var(--on-dark);max-width:520px}
+.int .p{background-size:cover}
+.gap{grid-template-columns:1fr}.gap .n,.c .n{display:none}
+.int.rev{grid-template-columns:640px 1fr}
+.int.rev .t{order:2}
+
+/* mvp */
+.mvp3{margin-top:64px;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:24px}
+.mcol{border-radius:14px;padding:32px 30px 20px;background:#fff;border:1px solid var(--line)}
+.mcol.in1{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.mcol h3{font-size:30px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.mcol.in1 h3{color:#fff}
+.mcol .lead{margin-top:6px;font-size:15px;font-weight:600;color:var(--muted)}
+.mcol.in1 .lead{color:#CFE0FF}
+.mcol ul{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
+.mcol.in1 ul{border-color:rgba(255,255,255,.28)}
+.mcol li{padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:600;line-height:1.35;color:var(--ink)}
+.mcol.in1 li{border-color:rgba(255,255,255,.22);color:#fff}
+.mcol li span{display:block;margin-top:4px;font-size:14px;font-weight:400;line-height:1.5;color:var(--muted)}
+.mcol.in1 li span{color:#CFE0FF}
+.mcol.out{background:transparent;border-style:dashed}
+.rule1{margin-top:48px;border-top:2px solid var(--ink);padding-top:24px;display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:start}
+.rule1 b{font-size:24px;line-height:1.3;color:var(--ink);font-weight:800}
+.rule1 p{font-size:18px;line-height:1.65;color:var(--muted)}
+.path{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.path .s{padding:0 28px 0 0;position:relative}
+.path .s:before{content:"";display:block;height:3px;background:var(--bright);margin-bottom:26px}
+.path .s .n{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark)}
+.path .s h3{margin-top:10px;font-size:26px;font-weight:800;line-height:1.15}
+.path .s p{margin-top:12px;font-size:16px;line-height:1.6;color:var(--on-dark)}
+.path .s.now:before{background:#fff}
+.nums{margin-top:72px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-dark)}
+.nums div{padding:28px 24px 0 0}
+.nums b{display:block;white-space:nowrap;font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.nums span{display:block;margin-top:12px;font-size:16px;line-height:1.5;color:var(--on-dark);max-width:250px}
+.nnote{margin-top:44px;font-size:17px;line-height:1.6;color:var(--on-dark);max-width:900px}
+
+/* review */
+.rv3{margin-top:60px;display:grid;grid-template-columns:1.5fr 1fr;gap:72px;align-items:start}
+.hrow{display:grid;grid-template-columns:34px 1.25fr 98px 2.4fr;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.hrow.h{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);padding-bottom:10px}
+.hrow .n{font-weight:700;color:var(--cobalt)}
+.hrow b{color:var(--ink);font-weight:700}
+.hrow span{color:var(--muted)}
+.chip2{display:inline-block;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--tint);color:var(--cobalt)}
+.chip2.f{background:var(--cobalt);color:#fff}
+.chip2.w{background:#FFF5DF;color:#825000}
+.score3{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);margin-top:0}
+.score3 div{padding:18px 10px 0 0}
+.score3 b{display:block;font-size:44px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1}
+.score3 span{display:block;margin-top:8px;font-size:13px;color:var(--muted);line-height:1.4}
+.acid{border-top:2px solid var(--ink)}
+.acid div{padding:20px 0;border-bottom:1px solid var(--line)}
+.acid small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.acid b{display:block;margin-top:6px;font-size:18px;color:var(--ink);line-height:1.3}
+.acid p{margin-top:6px;font-size:15px;line-height:1.55;color:var(--muted)}
+
+/* IA + flow (same drawing style as the Lawseal case study) */
+.ux{--navy:var(--ink);--blue:var(--cobalt);--blue-1:#D3E0FB;--blue-2:#DCE6FB;--white:#fff;--soft:var(--muted)}
+.ux .legend{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:flex-start;margin:28px 0 0;font-size:15px;list-style:none;color:var(--ink)}
+.ux .legend li{display:inline-flex;align-items:center;gap:8px}
+.ux .k{width:22px;height:14px;border:1.5px solid var(--navy);display:inline-block}
+.ux .k.oval{background:var(--navy);border-radius:999px}.ux .k.page{background:#fff}
+.ux .k.dia{width:13px;height:13px;transform:rotate(45deg);background:var(--blue-1)}
+.ux .k.state{background:var(--blue-2)}.ux .k.exit{background:#fff;border-style:dashed}
+.ux .node{display:grid;place-items:center;text-align:center;width:190px;min-height:56px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;font-size:15px;line-height:1.25;border-radius:4px}
+.ux .node.oval{background:var(--navy);color:#fff;border-radius:999px}
+.ux .node.state{background:var(--blue-2)}
+.ux .node.exit{border-style:dashed}
+.ux .node.dia{position:relative;width:150px;height:150px;border:0;background:transparent;isolation:isolate}
+.ux .node.dia:before{content:"";position:absolute;inset:22px;transform:rotate(45deg);background:var(--blue-1);border:1.5px solid var(--navy);z-index:-1}
+.ux .node.dia span{max-width:90px}
+.ux .step{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center;position:relative;padding-top:28px}
+.ux .step>.node{grid-column:2;justify-self:center}
+.ux .step:before{content:"";position:absolute;top:0;left:50%;height:28px;width:1.5px;background:var(--navy)}
+.ux .trunk>.step:first-child{padding-top:0}.ux .trunk>.step:first-child:before{display:none}
+.ux .side{grid-column:3;display:flex;align-items:center}
+.ux .side:before{content:"";flex:1 0 20px;max-width:40px;height:1.5px;background:var(--navy);margin-left:-2px}
+.ux .side .node{width:150px;font-size:14px;font-weight:400}
+.ux .branches{display:grid;grid-template-columns:1fr 1fr;position:relative;padding-top:28px}
+.ux .branches:before{content:"";position:absolute;top:28px;left:25%;right:25%;height:1.5px;background:var(--navy)}
+.ux .branches:after{content:"";position:absolute;top:0;left:50%;height:28px;width:1.5px;background:var(--navy)}
+.ux .branch h3{text-align:center;font-weight:600;font-size:20px;padding-top:28px;position:relative;color:var(--ink)}
+.ux .branch h3:before{content:"";position:absolute;top:0;left:50%;height:22px;width:1.5px;background:var(--navy)}
+.ux .branch h3+.step:before{display:none}.ux .branch h3+.step{padding-top:16px}
+.ux .root{display:flex;justify-content:center;position:relative;padding-bottom:32px}
+.ux .root:after{content:"";position:absolute;bottom:0;left:50%;height:32px;width:1.5px;background:var(--navy)}
+.ux .iacols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.ux .iac{position:relative;padding:32px 8px 0}
+.ux .iac:before{content:"";position:absolute;top:0;left:0;right:0;height:1.5px;background:var(--navy)}
+.ux .iac:first-child:before{left:50%}.ux .iac:last-child:before{right:50%}
+.ux .iac:after{content:"";position:absolute;top:0;left:50%;height:32px;width:1.5px;background:var(--navy)}
+.ux .iac .node{width:100%}
+.ux .node.head{background:var(--blue);color:#fff}
+.ux .iac ul{margin-left:12px;border-left:1.5px solid var(--navy);list-style:none}
+.ux .iac li{position:relative;padding:20px 0 0 18px}
+.ux .iac li:before{content:"";position:absolute;left:0;top:48px;width:18px;height:1.5px;background:var(--navy)}
+.ux .iac li:last-child:after{content:"";position:absolute;left:-1.5px;top:49.5px;bottom:0;width:1.5px;background:var(--bg,#fff)}
+.ux .iac li p{font-size:14px;color:var(--muted);padding-top:8px;line-height:1.4}
+.ux .iac .node{font-size:14px;padding:10px 10px}
+.ux .after{margin-top:48px;font-size:17px;line-height:1.6;color:var(--muted);max-width:900px}
+
+
+.stage{border-radius:20px;padding:72px 40px 72px;overflow:hidden}
+.sgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);column-gap:24px}
+.sgrid .col{display:flex;justify-content:center;align-items:flex-start}
+.sgrid .col.up{margin-top:48px}
+.stage .ph{--w:var(--pw)}
+.scaps{margin-top:32px;display:grid;grid-template-columns:repeat(var(--n),1fr);column-gap:24px}
+.scaps div{padding-right:8px}
+.scaps b{display:block;font-size:19px;line-height:1.25;font-weight:700;color:var(--ink)}
+.scaps span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:var(--muted)}
+.scaps i{display:block;font-style:normal;margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.dark .scaps b{color:#fff}.dark .scaps span{color:var(--on-dark)}.dark .scaps i{color:var(--bright)}
+
+
+.mast{display:flex;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:56px;font-size:15px;color:var(--ink)}
+.mast img{width:28px;height:28px;border-radius:8px;display:block}
+.mast b{font-weight:700}
+.mast span{margin-left:auto;font-weight:500;color:var(--muted)}
+.dark .mast,.b4 .mast{border-color:var(--line-dark);color:#fff}.dark .mast span,.b4 .mast span{color:var(--on-dark)}
+.hd{font-size:54px;font-weight:700;letter-spacing:-.015em;margin-top:0;max-width:820px}
+.hd span,.b2 h2 span,.b3 h2 span,.b4 h2 span,.close h2 span,.b1 h1 em{color:inherit!important}
+.dark .hd span{color:inherit!important}
+.b1 h1{font-size:84px;font-weight:700;letter-spacing:-.015em}
+.b2 h2,.b3 h2,.b4 h2{font-weight:700;letter-spacing:-.015em}
+.close h2{font-weight:700;letter-spacing:-.015em}
+.rm{grid-template-columns:1.5fr 1fr 1fr 1fr!important}
+.rc.now h3{font-size:34px}
+
+
+.esc3{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line-dark)}
+.esc3 div{padding:36px 32px 0 0}
+.esc3 b{display:block;font-size:84px;line-height:1;font-weight:700;letter-spacing:-.02em;color:#fff}
+.esc3 b small{font-size:24px;font-weight:600;color:var(--on-dark);margin-left:8px;letter-spacing:0}
+.esc3 h3{margin-top:24px;font-size:26px;font-weight:700;color:#fff}
+.esc3 p{margin-top:14px;font-size:17px;line-height:1.6;color:var(--on-dark);max-width:340px}
+.esc3 p i{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bright);margin-bottom:4px}
+.rc p{margin-top:16px;font-size:17px;line-height:1.6;color:var(--muted)}
+.rc.now p{color:#E2EBFF}
+
+
+.pr5{background:var(--cobalt);color:#fff}
+.pr5 .hd{color:#fff}.pr5 .mast span,.pr5 .mast b{color:#fff}
+.pr5 .gr{display:grid;grid-template-columns:1fr 640px;gap:64px;align-items:center}
+.pr5 .nums{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.35)}
+.pr5 .nums div{padding:28px 24px 0 0}
+.pr5 .nums b{display:block;font-size:84px;line-height:1;font-weight:800;letter-spacing:-.02em}
+.pr5 .nums span{display:block;margin-top:14px;font-size:17px;line-height:1.5;color:#DCE6FB;max-width:260px}
+.pr5 .sub{color:#DCE6FB;margin-top:40px}
+.pr5 .two{display:flex;gap:28px;justify-content:center}
+.pr5 .two .col2{padding-top:0}.pr5 .two .col2:nth-child(2){padding-top:72px}
+.stk{margin-top:56px;display:flex;height:72px;border-radius:8px;overflow:hidden;gap:3px}
+.stk div{display:flex;align-items:flex-end;padding:10px 14px;font-size:15px;font-weight:700;color:var(--ink)}
+.leg{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.leg b{display:block;font-size:19px;color:#fff}.leg span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:var(--on-dark)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:10px}
+.as3{margin-top:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px;border-top:1px solid var(--line-dark)}
+.as3 div{padding-top:24px}
+.as3 b{display:block;font-size:52px;font-weight:800;line-height:1;color:#fff}
+.as3 em{display:block;margin-top:10px;font-style:normal;font-size:17px;font-weight:600;color:#fff}
+.as3 span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:var(--on-dark)}
+.dsg{margin-top:64px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:56px}
+.dsg h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--cobalt);padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.dsg .sw5{margin-top:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 16px}
+.dsg .sw5 div i{display:block;height:64px;border-radius:8px;border:1px solid var(--line)}
+.dsg .sw5 b{display:block;margin-top:8px;font-size:15px;color:var(--ink)}
+.dsg .sw5 code{font-size:13px;color:var(--muted)}
+.dsg .tp>div{padding:16px 0;border-bottom:1px solid var(--line)}
+.dsg .tp small{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+.dsg .ctl{margin-top:22px;display:flex;flex-direction:column;gap:18px}
+.dsg .btn{display:flex;align-items:center;justify-content:center;height:48px;border-radius:8px;font-weight:700;font-size:16px;font-family:inherit}
+.dsg .btn.p{background:var(--cobalt);color:#fff}
+.dsg .btn.s{background:#fff;color:var(--cobalt);border:1.5px solid var(--cobalt)}
+.dsg .btn.d{background:#E2E8F0;color:#526078}
+.dsg .btn.pt{height:56px;font-size:18px}
+.dsg .chips{display:flex;gap:10px;flex-wrap:wrap}
+.dsg .chips i{font-style:normal;font-size:14px;font-weight:700;padding:7px 12px;border-radius:999px}
+.dsg .fld{height:48px;border:1.5px solid #8B97AD;border-radius:8px;display:flex;align-items:center;padding:0 14px;font-size:16px;color:var(--muted);background:#fff}
+.dsg .cardx{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+.dsg .cardx b{display:block;font-size:17px;color:var(--ink)}.dsg .cardx span{display:block;margin-top:4px;font-size:15px;color:var(--muted)}
+.dsr5{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.dsr5 div{padding:20px 0 0;font-size:15px;color:var(--muted)}.dsr5 b{display:block;margin-top:6px;font-size:24px;color:var(--ink)}
+.anno{margin-top:64px;display:grid;grid-template-columns:1fr auto 1fr;gap:56px;align-items:center}
+.anno .side{display:flex;flex-direction:column;gap:36px}
+.anno .side div{border-top:2px solid var(--ink);padding-top:16px}
+.anno .side b{display:block;font-size:21px;line-height:1.25;color:var(--ink)}
+.anno .side p{margin-top:8px;font-size:16px;line-height:1.55;color:var(--muted)}
+.anno .side .t{display:block;margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.anno .stg{background:var(--ink-2);border-radius:20px;padding:64px 56px;display:flex;gap:36px;align-items:flex-start}
+.anno .stg .ph:nth-child(2){margin-top:56px}
+.split{margin-top:64px;display:grid;grid-template-columns:380px 1fr;gap:56px;align-items:center}
+.split ol{list-style:none;counter-reset:s}
+.split li{counter-increment:s;padding:22px 0;border-top:2px solid var(--ink)}
+.split li b{display:block;font-size:22px;color:var(--ink)}.split li p{margin-top:8px;font-size:16px;line-height:1.55;color:var(--muted)}
+.split .fan{background:#DCE6FB;border-radius:20px;padding:64px 40px 64px 40px;display:flex;justify-content:center;align-items:flex-start}
+.split .fan .ph{margin-left:20px}.split .fan .ph:first-child{margin-left:0}
+.split .fan .ph:nth-child(2){margin-top:48px}.split .fan .ph:nth-child(3){margin-top:96px}
+.lrn{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.lrn .it{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start}
+.lrn small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.lrn b{display:block;margin-top:6px;font-size:19px;line-height:1.3;color:var(--ink)}
+.lrn p{margin-top:8px;font-size:15px;line-height:1.55;color:var(--muted)}
+.lrn .it+.it{}
+.lrn .txt{padding-top:20px;border-top:2px solid var(--ink);margin-top:0}
+.lrn .col{display:flex;flex-direction:column;gap:28px}
+
+.stats{grid-template-columns:repeat(4,1fr)!important;column-gap:40px}
+.stats span{max-width:250px}
+.ins{column-gap:40px}
+.sgrid .col{justify-content:flex-start}
+.scaps{padding:0 40px}
+.ba{margin-top:0;display:flex;gap:18px;align-items:flex-start}
+.ba figure{margin:0}
+.ba figcaption{margin-top:12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ba .bef{display:block;width:190px;height:auto;border:1px solid var(--line);border-radius:18px;background:#fff}
+.ba .ph{--w:190px}
+.bx{border-radius:12px;padding:20px 22px;font-size:16px;line-height:1.55}
+.bx small{display:block;margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.bx.b{background:#F3F6FC;color:var(--muted);border:1px solid var(--line)}
+.bx.a{background:var(--cobalt);color:#fff}.bx.a small{color:#DCE6FB}
+.lrn2{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px;align-items:start}
+.lrn2 .txt{margin-top:28px;padding-top:20px;border-top:2px solid var(--ink)}
+.lrn2 small.k{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.lrn2 .txt b{display:block;margin-top:6px;font-size:19px;line-height:1.3;color:var(--ink)}
+.lrn2 .txt p{margin-top:8px;font-size:15px;line-height:1.55;color:var(--muted)}
+.leg{grid-template-columns:repeat(4,1fr)!important;gap:0!important}.leg>div{padding-right:24px}.as3{grid-template-columns:repeat(4,1fr)!important;gap:0!important}.as3>div{padding-right:24px}
+.lrn2 .bxs{display:flex;flex-direction:column;gap:14px;min-height:418px}
+
+.ph{padding:calc(var(--w)*.008);border-radius:calc(var(--w)*.11);background:linear-gradient(150deg,#D9DDE2 0%,#9CA2AA 40%,#C9CED4 70%,#8A9098 100%);box-shadow:0 calc(var(--w)*.05) calc(var(--w)*.1) rgba(11,21,48,.3)}
+.ph img{border:calc(var(--w)*.011) solid #07080A;border-radius:calc(var(--w)*.1)}
+.ph::after{top:calc(var(--w)*.042);width:calc(var(--w)*.03);height:calc(var(--w)*.03);margin-left:calc(var(--w)*-.015);background:#0A0B0D;box-shadow:0 0 0 calc(var(--w)*.0025) #1B1D21}
+.ph::before{background:#8C929A;right:calc(var(--w)*-.006);box-shadow:0 calc(var(--w)*.2) 0 #8C929A}
+
+.pz .stage2{margin-top:112px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pz .pp{position:relative;border-radius:28px;padding:150px 48px 48px;min-height:640px}
+.pz .pp.a{background:var(--cobalt);color:#fff}
+.pz .pp.b{background:var(--ink);color:#fff}
+.pz .pp img{position:absolute;top:-64px;width:236px;height:296px;object-fit:cover;border-radius:22px;border:6px solid #fff;box-shadow:0 24px 48px rgba(11,21,48,.28)}
+.pz .pp.a img,.pz .pp.b img{left:48px}
+.pz .pp .tg{position:absolute;top:36px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.pz .pp.a .tg,.pz .pp.b .tg{left:316px}.pz .pp.a .tg{color:#DCE6FB}.pz .pp.b .tg{color:var(--on-dark)}
+.pz .pp h3{position:absolute;top:70px;font-size:50px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.pz .pp.a h3,.pz .pp.b h3{left:316px}
+.pz .pp h3 small{display:block;margin-top:10px;font-size:18px;font-weight:600;letter-spacing:0;color:#DCE6FB}
+.pz .pp.b h3 small{color:var(--on-dark)}
+.pz .pp q{display:block;margin-top:96px;font-size:30px;line-height:1.25;font-weight:700;quotes:none;text-wrap:balance}
+.pz .pp .bq{margin-top:14px;font-size:18px;line-height:1.6;color:#DCE6FB}
+.pz .pp.b .bq{color:var(--on-dark)}
+.pz .pp dl{margin-top:36px;display:grid;gap:0}
+.pz .pp dl div{display:grid;grid-template-columns:92px 1fr;gap:18px;padding:14px 0;border-top:1px solid rgba(255,255,255,.28);font-size:15px;line-height:1.55}
+.pz .pp dt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#DCE6FB;padding-top:2px}
+.pz .pp.b dt{color:var(--bright)}
+.pz .pp dd{color:#fff}
+.day{margin-top:72px;position:relative}
+.day h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt);font-weight:700}
+.day .ln{margin-top:40px;position:relative;display:grid;grid-template-columns:repeat(4,1fr);column-gap:32px}
+.day .ln::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:linear-gradient(90deg,var(--ink) 0 50%,var(--cobalt) 50% 100%)}
+.day .n{position:relative;padding-top:36px}
+.day .n::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+.day .n.c::before{background:var(--cobalt);box-shadow:0 0 0 2px var(--cobalt)}
+.day .n b{display:block;font-size:22px;color:var(--ink)}
+.day .n span{display:block;margin-top:6px;font-size:16px;line-height:1.5;color:var(--muted);max-width:270px}
+.day .n i{display:block;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+.pz .pp h3{font-size:44px}
+.bm{margin-top:72px;display:grid;grid-template-columns:1fr 1.25fr 1fr;grid-template-areas:"seg vp res" "rel vp act" "chn vp par" "cost rev rev";gap:20px}
+.bm .t{border-radius:20px;padding:30px 30px 32px}
+.bm .t small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.bm .t p{font-size:19px;line-height:1.45;font-weight:600}
+.bm .l{background:#EAF0FD;color:var(--ink)}.bm .l small{color:var(--cobalt)}
+.bm .r{background:#F3F6FC;color:var(--ink);border:1px solid var(--line)}.bm .r small{color:var(--muted)}
+.bm .vp{grid-area:vp;background:var(--cobalt);color:#fff;padding:44px 40px;display:flex;flex-direction:column;justify-content:space-between}
+.bm .vp small{color:#DCE6FB}.bm .vp h3{font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.bm .vp ul{list-style:none;margin-top:28px;display:grid;gap:18px}
+.bm .vp li{font-size:18px;line-height:1.5;color:#DCE6FB;border-top:1px solid rgba(255,255,255,.35);padding-top:14px}
+.bm .vp li b{display:block;color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.bm .m{background:var(--ink);color:#fff}.bm .m small{color:var(--on-dark)}
+.bm .rev{grid-area:rev;background:var(--ink-2)}
+.bm .rev p{font-size:24px;line-height:1.35}
+.bm .rev p b{color:var(--bright)}
+.dsb{margin-top:64px;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:300px 300px 150px;gap:20px}
+.dsb>div{border-radius:24px;padding:28px;position:relative;overflow:hidden}
+.dsb .tl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.dsb .a{grid-column:1/6;grid-row:1/3;background:var(--cobalt);color:#fff;display:flex;flex-direction:column;justify-content:flex-start}.dsb .a .big{margin-top:auto}.dsb .a p{margin-top:28px}
+.dsb .a .big{font-size:170px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.dsb .a .big span{font-family:'Noto Sans Bengali',sans-serif;font-size:140px;margin-left:10px;color:#DCE6FB}
+.dsb .a p{font-size:16px;line-height:1.5;color:#DCE6FB}
+.dsb .b{grid-column:6/9;background:#fff;border:1px solid var(--line);padding:0}
+.dsb .b i{display:flex;align-items:flex-end;justify-content:space-between;height:25%;padding:0 22px 12px;font-style:normal;font-size:14px;font-weight:700}
+.dsb .b i code{font-size:13px;font-weight:500;opacity:.85}
+.dsb .c{grid-column:9/13;background:#EAF0FD;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.dsb .c .btn{display:flex;align-items:center;justify-content:center;height:46px;border-radius:8px;font-weight:700;font-size:15px}
+.dsb .c .p{background:var(--cobalt);color:#fff;height:56px;font-size:17px}.dsb .c .s{background:#fff;color:var(--cobalt);border:1.5px solid var(--cobalt)}.dsb .c .d{background:#E2E8F0;color:#526078}
+.dsb .d{grid-column:6/10;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:flex-start;gap:26px}
+.dsb .d .chips{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.dsb .d .chips i{font-style:normal;font-size:15px;font-weight:700;padding:7px 14px;border-radius:999px}
+.dsb .e{grid-column:10/13;background:#F3F6FC;border:1px solid var(--line)}
+.dsb .e .ring{display:flex;align-items:center;gap:18px;margin-top:22px}
+.dsb .e .ring i{display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--cobalt);font-style:normal;font-size:14px;font-weight:700;color:var(--cobalt)}
+.dsb .e .rl{margin-top:20px;display:flex;align-items:flex-end;gap:10px}
+.dsb .e .rl i{display:block;background:var(--cobalt);border-radius:2px;width:12px}
+.dsb .f{grid-column:1/13;grid-row:3;background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:28px;align-items:center}
+.dsb .f div b{display:block;color:var(--ink);line-height:1.1}
+.dsb .f div span{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+.lg{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:56px;align-items:center}
+.lg .side{display:flex;flex-direction:column;gap:30px}
+.lg .side .spec{font-size:76px;line-height:1.05;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.lg .side.bnc .spec{font-family:'Noto Sans Bengali',sans-serif;color:var(--cobalt)}
+.lg .side.r{text-align:left}
+.lg .side p{font-size:17px;line-height:1.55;color:var(--muted);max-width:340px}
+.lg .side b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt);margin-bottom:10px}
+.lg .duo{display:flex;align-items:flex-start}.lg .duo{gap:20px;justify-content:center}.lg .duo .ph:first-child{transform:rotate(-3deg) translateY(24px)}.lg .duo .ph:last-child{transform:rotate(3deg)}
+.lg .sp{display:block;position:relative}
+.lg .sp img.r{position:absolute;left:0;top:0;clip-path:inset(0 0 0 50%)}
+.lg .sp::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--cobalt);transform:translateX(-1px);z-index:3}
+.lgrow{margin-top:72px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.lgrow div{padding:20px 24px 0 0;font-size:16px;line-height:1.5;color:var(--muted)}
+.lgrow b{display:block;font-size:19px;color:var(--ink);margin-bottom:6px}
+.stm{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);column-gap:32px;row-gap:64px;justify-items:center;text-align:center}
+.stm .c .k{display:inline-block;margin-bottom:14px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.stm .c .k.e{color:var(--fail,#A8071A)}
+.stm .c .ph{--w:270px}
+.stm .c b{display:block;margin-top:18px;font-size:17px;line-height:1.25;color:var(--ink)}
+.stm .c span.x{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:var(--muted)}
+.rvw .sgm{margin-top:56px;display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.rvw .sgm i{display:block;height:14px;border-radius:7px;background:#DCE6FB}
+.rvw .sgm i.f{background:var(--cobalt)}.rvw .sgm i.n{background:#825000}
+.rvw .nums{margin-top:22px;display:flex;gap:56px}
+.rvw .nums b{font-size:56px;line-height:1;color:var(--ink);font-weight:800}
+.rvw .nums span{display:block;margin-top:6px;font-size:15px;color:var(--muted)}
+.rvw .hg{margin-top:48px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.rvw .h{border-radius:16px;padding:20px 20px 22px;background:#F3F6FC;border:1px solid var(--line)}
+.rvw .h.f{background:#EAF0FD;border-color:#B9CBF2}
+.rvw .h.n{background:#FFF5DF;border-color:#EBD9AA}
+.rvw .h small{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rvw .h.f small{color:var(--cobalt)}.rvw .h.n small{color:#825000}
+.rvw .h b{display:block;margin-top:14px;font-size:18px;line-height:1.25;color:var(--ink)}
+.rvw .h p{margin-top:8px;font-size:14px;line-height:1.5;color:var(--muted)}
+.rvw .ln3{margin-top:56px;display:grid;gap:0;border-top:2px solid var(--ink)}
+.rvw .ln3 div{display:grid;grid-template-columns:300px 1fr 1fr;gap:32px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.rvw .ln3 small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.rvw .ln3 b{font-size:18px;color:var(--ink)}.rvw .ln3 p{font-size:16px;line-height:1.5;color:var(--muted)}
+.stair .stage{padding:72px 40px 56px}
+.stair .col{align-items:flex-start}
+.stair .col:nth-child(1){margin-top:0}.stair .col:nth-child(2){margin-top:40px}.stair .col:nth-child(3){margin-top:80px}.stair .col:nth-child(4){margin-top:120px}.stair .col:nth-child(5){margin-top:160px}
+.fanp{margin-top:64px;background:var(--cobalt);border-radius:24px;padding:72px 40px 0;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;height:760px}
+.fanp .ph{margin-left:24px}.fanp .ph:first-child{margin-left:0}
+.fanp .ph:nth-child(2n){margin-top:56px}
+.scaps2{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);column-gap:24px}
+.scaps2 b{display:block;font-size:19px;color:var(--ink)}.scaps2 span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:var(--muted)}
+.scaps2 i{display:block;font-style:normal;margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+
+.thumbs{margin-top:88px;border-top:2px solid var(--ink);padding-top:28px}
+.thumbs h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt);font-weight:700}
+.thumbs .row{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);column-gap:36px;row-gap:56px;justify-items:center;text-align:center}
+.thumbs .row div{position:relative}
+.thumbs .row .ph{--w:236px}
+.thumbs .row b{display:block;margin-top:14px;font-size:15px;line-height:1.3;color:var(--ink)}
+.thumbs .row i{display:block;margin-bottom:10px;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--cobalt)}
+
+.int .t .role{display:block;margin-top:36px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bright)}
+</style>
+</head>
+<body><script>var q=new URLSearchParams(location.search).get("b");if(q){document.write("<style>.board{display:none!important}#"+q+"{display:block!important;margin:0!important}#"+q+".int{display:grid!important}body{background:#fff!important}</style>")}</script>
+<!-- BOARD 1 · COVER -->
+<section class="board b1" id="b1">
+  <div class="photo" role="img" aria-label="Aastha Today screen on an Android phone resting on navy fabric"></div>
+  <div class="fade"></div>
+  <div class="top"><img src="assets/aastha-app-icon.svg" alt="Aastha app icon">Aastha</div>
+  <h1>A shared care app <em>for a parent's medicines.</em></h1>
+  <p class="lede">An Android-first care app that keeps a parent's medicines, prescriptions and reminders in sync with the family who looks after them.</p>
+  <div class="meta">
+    <div><span class="label">Role</span><b>Product designer</b></div>
+    <div><span class="label">Platform</span><b>Android first</b></div>
+    <div><span class="label">Languages</span><b>Bengali and English</b></div>
+    <div><span class="label">Market</span><b>Urban Bangladesh</b></div>
+  </div>
+</section>
+
+
+<!-- BOARD 2 · OVERVIEW -->
+<section class="board b2" id="b2">
+  <div class="in">
+    <div class="top">
+      <div>
+        
+        <h2>One app for the parent who takes the pills and the child <span>who worries about them.</span></h2>
+      </div>
+      <div class="facts">
+        <div><span class="label">Role</span><b>Product designer, UX and UI</b></div>
+        <div><span class="label">Users</span><b>Patient and caregiver</b></div>
+        <div><span class="label">Platform</span><b>Android first, iOS in the next release</b></div>
+        <div><span class="label">Languages</span><b>Bengali and English</b></div>
+        <div><span class="label">Screens</span><b>406 in each language</b></div>
+        <div><span class="label">Plans</span><b>Free, then ৳199 a month or ৳1,899 a year</b></div>
+      </div>
+    </div>
+    <div class="tools">
+      <span class="label">Tools</span>
+      <span class="chip">Figma<small>design system, prototype</small></span>
+      <span class="chip">Claude<small>research synthesis, copy</small></span>
+      <span class="chip">Gemini<small>mockup photography</small></span>
+      <span class="chip">HTML and CSS<small>this presentation</small></span>
+    </div>
+    <div class="process">
+      <div><div class="n">01</div><h3>Discover</h3><p>Eight interviews and home visits</p></div>
+      <div><div class="n">02</div><h3>Define</h3><p>Problem, personas, journeys</p></div>
+      <div><div class="n">03</div><h3>Prioritise</h3><p>MoSCoW, RICE and Kano</p></div>
+      <div><div class="n">04</div><h3>Structure</h3><p>Information architecture and flows</p></div>
+      <div><div class="n">05</div><h3>Design</h3><p>Tokens, components, every screen</p></div>
+      <div><div class="n">06</div><h3>Review</h3><p>Audits and large text checks</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BOARD 3 · PROBLEM -->
+<section class="board b3" id="b3">
+  <img class="photo" src="assets/c4-bedside-patient.jpg" alt="Reminder screen on a phone beside a glass of water and a weekly pill box">
+  <div class="copy">
+    
+    <h2>Three gaps between a parent's pills and the family <span>who worry about them.</span></h2>
+    <p class="intro">Care happens in two places at once. The patient holds the phone and the pills. The caregiver holds the worry from another city.</p>
+    <div class="gaps">
+      <div class="gap"><div class="n"></div><div><h3>Scattered records<span class="bn">ছড়ানো কাগজ</span></h3><p>Prescriptions sit in polythene bags and chat threads. At the clinic, finding the last one takes minutes nobody has.</p></div></div>
+      <div class="gap"><div class="n"></div><div><h3>Unconfirmed doses<span class="bn">অনিশ্চিত ডোজ</span></h3><p>A silent phone does not mean a missed dose. Families need to know what is confirmed and when it was last checked.</p></div></div>
+      <div class="gap"><div class="n"></div><div><h3>Screens built for someone else<span class="bn">অন্যের জন্য বানানো স্ক্রিন</span></h3><p>Small text and tight targets fail older eyes and thumbs. The patient needs one large, certain action.</p></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BOARD 4 · RESEARCH -->
+<section class="board b4" id="b4">
+  <div class="in">
+    <div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Research</span></div>
+    <h2>Eight conversations produced four patterns.</h2>
+    <div class="stats">
+      <div><b>8</b><span>interviews and home observations</span></div>
+      <div><b>5</b><span>working adult children who care for a parent</span></div>
+      <div><b>3</b><span>older patients managing chronic conditions</span></div>
+      <div><b>4</b><span>patterns that shaped the product</span></div>
+    </div>
+    <div class="ins">
+      <div class="c"><div class="n"></div><h3>The polythene and drawer trap<span class="bn">পলিথিন আর ড্রয়ার</span></h3><p>Papers live in bags. Photos sent over chat vanish within weeks. Finding a file costs three to five minutes, or the file is gone.</p></div>
+      <div class="c"><div class="n"></div><h3>Memory as the schedule<span class="bn">মাথার আন্দাজে ওষুধ</span></h3><p>Few older patients set alarms. The midday dose is the one most often skipped, and boxes get mixed up.</p></div>
+      <div class="c"><div class="n"></div><h3>The silent burden<span class="bn">নীরব বোঝা</span></h3><p>Parents hide low stock or a bad day so they do not trouble their children.</p></div>
+      <div class="c"><div class="n"></div><h3>Distance anxiety<span class="bn">দূরত্বের দুশ্চিন্তা</span></h3><p>Children cannot keep calling between meetings, and cannot relax without knowing.</p></div>
+    </div>
+    <div class="quote">
+      <div><q>I only want a little peace of mind at work. Is he taking his medicine on time?</q><cite>Theme from caregiver interviews</cite></div>
+      <p class="bn">অফিসে বসে শুধু একটু মানসিক শান্তি চাই। বাবা ঠিক সময়ে ওষুধটা নিচ্ছেন তো?</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="board light sec pz" id="b5"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>People</span></div><div class="grow"><div><h2 class="hd">Two people share one routine and need two different screens.</h2></div><p class="sub">The person who pays and the person who uses the app are not the same, so each gets a view built for their hands, eyes and time.</p></div>
+<div class="stage2">
+  <div class="pp a">
+    <img src="assets/persona-son.jpg" alt="Portrait of Tanvir Islam, the caregiver persona">
+    <span class="tg">The caregiver and payer</span>
+    <h3>Tanvir Islam<small>34, IT professional in Dhaka</small></h3>
+    <q>I only want a little peace of mind at work.</q>
+    <div class="bq bn">অফিসে বসে শুধু একটু মানসিক শান্তি চাই।</div>
+    <dl>
+      <div><dt>Needs</dt><dd>Know the dose was confirmed, keep every prescription in one place, get a calm alert when something is off.</dd></div>
+      <div><dt>Device</dt><dd>Modern smartphone on steady 4G or Wi-Fi. 48dp touch targets.</dd></div>
+    </dl>
+  </div>
+  <div class="pp b">
+    <img src="assets/persona-father.jpg" alt="Portrait of Rafiqul Islam, the patient persona">
+    <span class="tg">The patient and daily user</span>
+    <h3>Rafiqul Islam<small>68, retired officer</small></h3>
+    <q>The children are busy. I do not want to bother them about medicine.</q>
+    <div class="bq bn">বাচ্চারা কাজের চাপে থাকে। ওষুধের কথা বলে আর ঝামেলায় ফেলতে চাই না।</div>
+    <dl>
+      <div><dt>Needs</dt><dd>A reminder he cannot miss, two large answers (Later, Taken), no hunting for small text.</dd></div>
+      <div><dt>Device</dt><dd>Budget Android, text scaled to 120 to 140%, patchy network. 56dp targets, 64dp on the reminder choices.</dd></div>
+    </dl>
+  </div>
+</div>
+<div class="day"><h3>How their day meets</h3>
+  <div class="ln">
+    <div class="n"><i>8:00 AM · Rafiqul</i><b>The morning dose</b><span>He takes it and taps Taken. It works with no internet.</span></div>
+    <div class="n"><i>2:00 PM · Rafiqul</i><b>The reminder rings</b><span>Full screen, like a call, with Taken and Later side by side.</span></div>
+    <div class="n c"><i>2:30 PM · Tanvir</i><b>A calm notice</b><span>No answer yet. Silence does not prove a missed dose.</span></div>
+    <div class="n c"><i>2:45 PM · Tanvir</i><b>An urgent check-in</b><span>Call now. The app never calls on its own.</span></div>
+  </div>
+</div>
+</div></section>
+
+
+<section class="board int" id="intA"><div class="t"><q>A dose is due at 2 PM while the family is at work.</q><p>Aastha keeps the medicine, the reminder and the answer in one place, so distance does not decide whether a parent is looked after.</p><span class="role">Caregiver app · Family</span></div><div class="p" role="img" aria-label="A man at his office desk looks at a phone showing the Family screen" style="background-image:url(assets/c3-office-caregiver.jpg);background-position:50% 50%;background-size:cover"></div></section>
+
+
+<!-- BOARD 6 · MOSCOW -->
+<section class="board tint sec" id="b6"><div class="in">
+  <div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Prioritisation · MoSCoW</span></div>
+  <h2 class="hd">Sixteen features sorted into four MoSCoW groups.</h2>
+  <p class="sub">Effort was split 60 / 20 / 20 so the must-haves are finished properly before anything else is started.</p>
+  <div class="mos">
+    <div class="mc"><span class="tag t-must">Must have</span><div class="pct">60%<small>of effort</small></div>
+    <ul><li>Offline full-screen alarm<span>Rings with no internet, like an incoming call</span></li><li>56dp patient button<span>One large tap to confirm a dose</span></li><li>Camera prescription vault<span>Photograph it, no typing</span></li><li>Child to parent link<span>Four-digit code pairs two phones</span></li></ul></div>
+    <div class="mc"><span class="tag t-should">Should have</span><div class="pct">20%<small>of effort</small></div>
+    <ul><li>30-minute escalation alert<span>Caregiver is told when no confirmation arrives</span></li><li>Doctor and date filter<span>Find the last prescription in seconds</span></li><li>Meal timing chips<span>Before or after food, one tap</span></li><li>Android home widget<span>Next dose without opening the app</span></li></ul></div>
+    <div class="mc"><span class="tag t-could">Could have</span><div class="pct">20%<small>buffer</small></div>
+    <ul><li>Dark mode<span>Gentler for night use</span></li><li>Bengali voice prompt<span>A warm voice reads the reminder</span></li><li>Refill early warning<span>Three days before stock ends</span></li><li>Weekly adherence summary<span>A short recap for the family</span></li></ul></div>
+    <div class="mc"><span class="tag t-wont">Not this time</span><div class="pct">0%<small>kept for later</small></div>
+    <ul><li>Pharmacy delivery<span>Needs commercial partners</span></li><li>Video consultation<span>Heavy to build and schedule</span></li><li>AI symptom checker<span>Clinical and legal risk</span></li><li>Bluetooth pill box<span>Hardware, later research</span></li></ul></div>
+  </div>
+</div></section>
+
+
+<!-- BOARD 7 · DECISION MATRIX -->
+<section class="board dark sec" id="b7"><div class="in">
+  <div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Prioritisation · RICE and Kano</span></div>
+  <h2 class="hd">RICE and Kano scores rank the eight features that set the build order.</h2>
+  <p class="sub">RICE ranks effort against reach and impact. Kano checks how people will feel about each feature. Together with MoSCoW they set the build order.</p>
+  <div class="mx">
+    <div class="mxr h"><div>Feature</div><div>MoSCoW</div><div>RICE score</div><div>Kano</div><div>Decision</div></div>
+    <div class="mxr"><div class="f">Senior tactile interface, 56dp</div><div><span class="pill m">Must</span></div><div><div class="bar" style="width:100%"></div><div class="score">90,000</div></div><div><span class="pill">Must-be</span></div><div class="dec">Sprint 1</div></div>
+    <div class="mxr"><div class="f">Camera prescription vault</div><div><span class="pill m">Must</span></div><div><div class="bar" style="width:34%"></div><div class="score">24,000</div></div><div><span class="pill">Performance</span></div><div class="dec">Sprint 1</div></div>
+    <div class="mxr"><div class="f">Offline local alarm</div><div><span class="pill m">Must</span></div><div><div class="bar" style="width:28%"></div><div class="score">20,000</div></div><div><span class="pill">Must-be</span></div><div class="dec">Sprint 1</div></div>
+    <div class="mxr"><div class="f">30-minute caregiver escalation</div><div><span class="pill">Should</span></div><div><div class="bar" style="width:15%"></div><div class="score">9,600</div></div><div><span class="pill">Attractive</span></div><div class="dec">Sprint 2</div></div>
+    <div class="mxr"><div class="f">Doctor and date filter</div><div><span class="pill">Should</span></div><div><div class="bar" style="width:13%"></div><div class="score">8,400</div></div><div><span class="pill">Performance</span></div><div class="dec">Sprint 2</div></div>
+    <div class="mxr"><div class="f">Bengali audio prompt</div><div><span class="pill">Could</span></div><div><div class="bar" style="width:6%"></div><div class="score">3,200</div></div><div><span class="pill">Attractive</span></div><div class="dec">Buffer</div></div>
+    <div class="mxr"><div class="f">Video consultation</div><div><span class="pill">Later</span></div><div><div class="bar" style="width:2%"></div><div class="score">300</div></div><div><span class="pill">Performance</span></div><div class="dec">Roadmap v2</div></div>
+    <div class="mxr"><div class="f">Typed drug name form</div><div><span class="pill">Cut</span></div><div><div class="bar" style="width:3%"></div><div class="score">1,000</div></div><div><span class="pill">Reverse</span></div><div class="dec">Removed for good</div></div>
+  </div>
+  <p class="note"><b>Why it matters.</b> Video consultation looks exciting but needs five months of work and scored 300. The large patient button needs two to three days and scored 90,000. Small, high-impact work goes first.</p>
+</div></section>
+
+
+<section class="board sec pr5" id="price"><div class="in"><div class="gr"><div>
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Pricing</span></div>
+<h2 class="hd">The yearly plan saves ৳489, so it leads.</h2>
+<div class="nums"><div><b>৳199</b><span>a month, renewing until the caregiver cancels</span></div><div><b>৳1,899</b><span>a year, about 20% less than twelve monthly payments</span></div></div>
+<p class="sub">Local reminders and a small record allowance stay free. Records are kept if Premium ends.</p>
+</div><div class="two"><div class="col2"><span class="ph" style="--w:290px"><img src="assets/ui/S29.png" alt="Premium plan screen" width="412" height="915"></span></div><div class="col2"><span class="ph" style="--w:290px"><img src="assets/ui/ST_ok_plan.png" alt="Plan active screen" width="412" height="915"></span></div></div></div></div></section>
+
+
+<section class="board light sec" id="b13"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Business model</span></div><div class="grow"><div><h2 class="hd">The caregiver pays and the parent keeps the free reminder.</h2></div><p class="sub">Three groups: who it serves, what it offers and how it runs and earns.</p></div>
+<div class="bm">
+  <div class="t l" style="grid-area:seg"><small>Customer segments</small><p>Payer: working adult children. User: older adults with chronic routines.</p></div>
+  <div class="t l" style="grid-area:rel"><small>Customer relationships</small><p>Self-serve setup, with the patient's own consent.</p></div>
+  <div class="t l" style="grid-area:chn"><small>Channels</small><p>Android app, family invitations and clinic partners.</p></div>
+  <div class="t vp"><div><small>Value proposition</small><h3>Peace of mind for the person who pays, a reminder that works for the person who takes the pills.</h3></div>
+    <ul><li><b>For the caregiver</b>A clear picture of a parent's care, organised records and timely check-ins.</li><li><b>For the patient</b>Readable reminders that still work when the network drops.</li></ul></div>
+  <div class="t r" style="grid-area:res"><small>Key resources</small><p>Bilingual app, design system and consent flows.</p></div>
+  <div class="t r" style="grid-area:act"><small>Key activities</small><p>Care workflows, secure storage and support.</p></div>
+  <div class="t r" style="grid-area:par"><small>Key partners</small><p>Payment, cloud and notification providers, and clinics.</p></div>
+  <div class="t m" style="grid-area:cost"><small>Cost structure</small><p>Engineering, QA, storage, messaging, security and support.</p></div>
+  <div class="t m rev"><small>Revenue streams</small><p>Local reminders and a small record allowance are free. <b>Premium costs ৳199 a month or ৳1,899 a year</b>, with the yearly plan leading.</p></div>
+</div>
+</div></section>
+
+
+<!-- BOARD 14 · VALUE AND REVENUE -->
+<section class="board tint sec" id="b14"><div class="in">
+  <div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Value and revenue</span></div>
+  <h2 class="hd">Premium is sold on family sync, not on access to records.</h2>
+  <div class="two">
+    <div>
+      <h3 class="col">Value proposition canvas</h3>
+      <div class="cell"><small>Customer jobs</small><p>Know a parent's response was recorded. Keep prescriptions easy to retrieve. Act calmly when a check-in needs attention.</p></div>
+      <div class="cell"><small>Pains</small><p>Scattered paper and chat attachments. Uncertainty from silence or delayed sync. Small notifications that are easy to dismiss.</p></div>
+      <div class="cell"><small>Pain relievers</small><p>Doctor and date filing. Last-sync context. Readable call-style reminders. A clear escalation path.</p></div>
+      <div class="cell"><small>Gain creators</small><p>One shared care loop. Explicit consent. Records kept after a plan ends. Local reminders stay free.</p></div>
+    </div>
+    <div>
+      <h3 class="col">Revenue model canvas</h3>
+      <div class="cell"><small>Price</small><div class="price"><b>৳199<small>per month</small></b><b>৳1,899<small>per year</small></b></div><p>The yearly plan saves ৳489, about 20% against twelve monthly payments.</p></div>
+      <div class="cell"><small>Free tier</small><p>Local reminders, patient response, a limited record allowance. Existing records stay if Premium ends.</p></div>
+      <div class="cell"><small>Where payment happens</small><p>Google Play Billing inside the app. bKash, Nagad or card on the website.</p></div>
+      <div class="cell"><small>Guardrail</small><p>Payment never grants access to a patient's data. The patient's consent always does.</p></div>
+    </div>
+  </div>
+</div></section>
+
+
+<section class="board int" id="intC"><div class="t"><q>The pill box stays on the table <span>while the record lives on the phone.</span></q><p>A shared Medicines list shows what is scheduled for each day, so the parent and the family look at the same plan.</p><span class="role">Caregiver app · Medicines</span></div><div class="p" role="img" aria-label="A phone lying on a table next to a pill organiser, reading glasses and a glass of water, showing the medicines list" style="background-image:url(assets/c12-flatlay.jpg);background-position:50% 50%;background-size:cover"></div></section>
+
+
+<section class="board dark sec" id="b15"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Financial model</span></div><div class="grow"><div><h2 class="hd">About <span>4,430 paying families</span> cover the running cost.</h2></div><p class="sub">An editable 54-month cash model. The ask is ৳40 lakh, the peak cash need plus a 20% reserve.</p></div>
+<div class="big">
+  <div><b>৳25.9<small>lakh</small></b><span>spent from first build day to launch</span></div>
+  <div><b>৳32.8<small>lakh</small></b><span>peak cash need, including the ৳25.9 lakh already spent</span></div>
+  <div><b>10<small>months</small></b><span>after launch to break even at 4,430 paying families</span></div>
+  <div><b>19<small>months</small></b><span>after launch until all spent cash is recovered</span></div>
+</div>
+<div class="stk"><div style="flex:18.9;background:#3D7BFF">৳18.9 lakh</div><div style="flex:2.1;background:#DCE6FB"></div><div style="flex:4.89;background:#A9B7DA">৳4.89 lakh</div></div>
+<div class="leg">
+  <div><b><i style="background:#3D7BFF"></i>Team, six months</b><span>Founder, two developers and part-time QA at ৳3.15 lakh a month.</span></div>
+  <div><b><i style="background:#DCE6FB"></i>Running costs, ৳2.1 lakh</b><span>Cloud, accounting and legal, internet, tools and domain.</span></div>
+  <div><b><i style="background:#A9B7DA"></i>One-time costs</b><span>Security test, legal review, test phones, registration, pilot and payment setup.</span></div>
+</div>
+<div class="as3">
+  <div><b>6.2%</b><em>Free to paid conversion</em><span>Global median is 2.9%, which moves break-even to about 8,100 families. Not tested in Bangladesh.</span></div>
+  <div><b>25%</b><em>Yearly renewal</em><span>Global benchmark. The pilot has to measure it.</span></div>
+  <div><b>30%</b><em>Referral installs</em><span>No source. This is what the pilot has to prove.</span></div>
+</div>
+</div></section>
+
+
+<section class="board tint sec" id="mvp1"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>MVP</span></div><div class="grow"><div><h2 class="hd">One question <span>shaped the MVP.</span></h2></div><p class="sub">Did the dose get taken, and does the family know? Every feature was tested against that question. What did not help answer it moved to the next release or was left out.</p></div>
+<div class="mvp3">
+  <div class="mcol in1"><h3>MVP 1</h3><p class="lead">Android, Bengali and English</p><ul>
+    <li>Prescription and report capture<span>Camera or PDF first. Handwriting is not retyped into forms.</span></li>
+    <li>Simple dose schedule<span>Set by the caregiver, with meal timing.</span></li>
+    <li>Full-screen reminder that works offline<span>Rings like an incoming call, Later and Taken side by side.</span></li>
+    <li>Family connection<span>Patient accepts with a four-digit code and consents.</span></li>
+    <li>Caregiver status<span>Taken, Not confirmed, last sync time.</span></li>
+    <li>30 minute check-in, 45 minute urgent alert<span>A family member is told, instead of an automated call.</span></li>
+    <li>Plans<span>Free, then Premium at BDT 199 a month or 1,899 a year.</span></li>
+  </ul></div>
+  <div class="mcol"><h3>Next release</h3><p class="lead">MVP 2</p><ul>
+    <li>iOS app<span>Android users first. About 91 percent of mobiles in Bangladesh.</span></li>
+    <li>Home screen widget<span>Tap Taken without opening the app.</span></li>
+    <li>Doctor and date filters<span>Find a file by who wrote it and when.</span></li>
+    
+    <li>Meal-timing guidance<span>Plain advice next to each dose.</span></li>
+  </ul></div>
+  <div class="mcol out"><h3>Not planned</h3><p class="lead">Left out on purpose</p><ul>
+    <li>Video consultation<span>A different product with its own risks.</span></li>
+    <li>Medicine ordering<span>Pulls the app toward e-commerce.</span></li>
+    <li>AI symptom checking<span>Legal and health risk of wrong advice.</span></li>
+    <li>Bluetooth devices<span>Setup is too hard for older users.</span></li>
+  </ul></div>
+</div>
+<div class="rule1"><b>Why the 30 minute check-in is inside the MVP.</b><p>Reminders exist in every medicine app. A family member hearing about a silent dose within the hour does not. MoSCoW placed it as a Should; the interrogated brief took the other side, because without it the MVP is a reminder app. The brief's position was kept.</p></div>
+</div></section>
+
+
+<section class="board dark sec" id="mvp2"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>MVP</span></div><div class="grow"><div><h2 class="hd">From MVP to launch: <span>test on Android, pilot, then iOS.</span></h2></div><p class="sub">Each step has to pass before the next one gets money.</p></div>
+<div class="path">
+  <div class="s"><span class="n">Step 1</span><h3>Usability test</h3><p>Android users from both roles use the MVP screens. Caregivers set up, patients answer reminders.</p></div>
+  <div class="s"><span class="n">Step 2</span><h3>Technical check</h3><p>Offline alarms, sync, camera upload and Google Play billing on mid-range Android phones.</p></div>
+  <div class="s now"><span class="n">Step 3</span><h3>Android MVP and pilot</h3><p>A small group of families before any wider launch.</p></div>
+  <div class="s"><span class="n">Step 4</span><h3>MVP 2 with iOS</h3><p>iOS, widget and richer filters, funded after the Android MVP proves itself.</p></div>
+</div>
+<div class="nums">
+  <div><b>BDT 25.9 lakh</b><span>to reach launch, after the build and one-time costs</span></div>
+  <div><b>BDT 40 lakh</b><span>the ask, released in two stages</span></div>
+  <div><b>6.2%</b><span>planned conversion from free to Premium</span></div>
+  <div><b>4,430</b><span>paying families to break even, about ten months after launch</span></div>
+</div>
+<p class="nnote">Money figures come from the financial model on the earlier boards. iOS cost sits outside the 40 lakh ask. The widget, doctor and date filters and meal-timing guidance are already designed in Figma, ahead of the first build.</p>
+</div></section>
+
+
+<section class="board light sec" id="b16"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Roadmap</span></div><div class="grow"><div><h2 class="hd">Android first, iOS in the next release.</h2></div><p class="sub">Each release is a boundary on purpose. iOS is outside the first funding ask.</p></div>
+<div class="rm" style="margin-top:64px">
+  <div class="rc now"><div class="when">MVP 1 · Android</div><h3>The care loop</h3><p>Capture, schedule, remind, confirm and check in. The full list is on the MVP boards.</p></div>
+  <div class="rc"><div class="when">MVP 2 · iOS</div><h3>Reach and detail</h3><p>iOS launch, home widget, doctor and date filters, meal-timing guidance.</p></div>
+  <div class="rc"><div class="when">Later</div><h3>Comfort</h3><p>Bengali voice prompt, dark mode, weekly summary.</p></div>
+  <div class="rc park"><div class="when">Parked on purpose</div><h3>Out of scope</h3><p>Video consultation, pharmacy delivery, AI symptom checker, Bluetooth pill box.</p></div>
+</div>
+</div></section>
+
+
+<!-- BOARD 17 · MEASURE AND CLOSE -->
+<section class="board tint sec" id="b17"><div class="in">
+  <div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>How success is measured</span></div>
+  <h2 class="hd">Four targets to test after launch.</h2>
+  <div class="kp">
+    <div><b>&lt;30s</b><span>to find a prescription during a consultation</span></div>
+    <div><b>80%+</b><span>doses confirmed on time, with an agreed way to measure it</span></div>
+    <div><b>70%</b><span>of caregivers active three days a week</span></div>
+    <div><b>10 to 15%</b><span>of free families moving to Premium</span></div>
+  </div>
+</div></section>
+
+
+<section class="board light ux sec" id="flow"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>User flow</span></div>
+<h2 class="hd" style="max-width:900px">Caregiver and patient journeys meet at the check-in.</h2>
+<ul class="legend" aria-label="Key"><li><span class="k oval"></span>Start or end</li><li><span class="k page"></span>Screen</li><li><span class="k dia"></span>Decision</li><li><span class="k state"></span>State</li><li><span class="k exit"></span>Way out or back</li></ul>
+<div class="flow" style="margin-top:56px">
+  <div class="trunk">
+    <div class="step"><div class="node oval"><span>Opens Aastha</span></div></div>
+    <div class="step"><div class="node page"><span>Sign in and code</span></div></div>
+    <div class="step"><div class="node dia"><span>Caregiver or patient?</span></div><div class="side"><div class="node exit"><span>Wrong role: switch in Care mode</span></div></div></div>
+  </div>
+  <div class="branches">
+    <div class="branch"><h3>Caregiver: file, schedule, connect</h3>
+      <div class="step"><div class="node page"><span>Profile for the parent</span></div></div>
+      <div class="step"><div class="node page"><span>Add a file</span></div><div class="side"><div class="node state"><span>Upload failed: try again</span></div></div></div>
+      <div class="step"><div class="node page"><span>Medicines and times</span></div></div>
+      <div class="step"><div class="node dia"><span>Parent connected?</span></div><div class="side"><div class="node state"><span>Waiting for the parent</span></div></div></div>
+      <div class="step"><div class="node page"><span>Family status</span></div></div>
+      <div class="step"><div class="node oval"><span>Knows the dose state</span></div></div>
+    </div>
+    <div class="branch"><h3>Patient: answer the reminder</h3>
+      <div class="step"><div class="node page"><span>Accepts, consents</span></div></div>
+      <div class="step"><div class="node page"><span>Reminder rings</span></div><div class="side"><div class="node exit"><span>Later: rings again</span></div></div></div>
+      <div class="step"><div class="node dia"><span>Taken in 30 minutes?</span></div><div class="side"><div class="node state"><span>Not confirmed: family check-in</span></div></div></div>
+      <div class="step"><div class="node dia"><span>Taken by 45 minutes?</span></div><div class="side"><div class="node state"><span>Urgent alert with Call now</span></div></div></div>
+      <div class="step"><div class="node state"><span>Recorded on the phone</span></div><div class="side"><div class="node exit"><span>Wrong record: correct it</span></div></div></div>
+      <div class="step"><div class="node oval"><span>Family sees Recorded</span></div></div>
+    </div>
+  </div>
+</div>
+<div class="thumbs"><h3>The screens along the path</h3><div class="row"><div><i>STEP 1</i><span class="ph" style="--w:236px"><img src="assets/ui/S03.png" alt="Sign in and code" width="412" height="915"></span><b>Sign in and code</b></div><div><i>STEP 2</i><span class="ph" style="--w:236px"><img src="assets/ui/S06.png" alt="Caregiver or patient" width="412" height="915"></span><b>Caregiver or patient</b></div><div><i>STEP 3</i><span class="ph" style="--w:236px"><img src="assets/ui/S07.png" alt="Profile for the parent" width="412" height="915"></span><b>Profile for the parent</b></div><div><i>STEP 4</i><span class="ph" style="--w:236px"><img src="assets/ui/S14.png" alt="Add a file" width="412" height="915"></span><b>Add a file</b></div><div><i>STEP 5</i><span class="ph" style="--w:236px"><img src="assets/ui/S16.png" alt="Medicines and times" width="412" height="915"></span><b>Medicines and times</b></div><div><i>STEP 6</i><span class="ph" style="--w:236px"><img src="assets/ui/S12.png" alt="Family status" width="412" height="915"></span><b>Family status</b></div><div><i>STEP 7</i><span class="ph" style="--w:236px"><img src="assets/ui/S21.png" alt="Reminder rings" width="412" height="915"></span><b>Reminder rings</b></div><div><i>STEP 8</i><span class="ph" style="--w:236px"><img src="assets/ui/S24.png" alt="Check-in notice" width="412" height="915"></span><b>Check-in notice</b></div></div></div></div></section>
+
+
+<section class="board tint ux sec" id="ia"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Information architecture</span></div>
+<h2 class="hd" style="max-width:900px">Six screen groups share one account for two roles.</h2>
+<ul class="legend" aria-label="Key"><li><span class="k oval"></span>Start</li><li><span class="k page"></span>Screen</li></ul>
+<div class="ia" style="--bg:#EAF0FD;margin-top:56px">
+  <div class="root"><div class="node oval"><span>Aastha</span></div></div>
+  <div class="iacols">
+    <div class="iac"><div class="node page head"><span>Start</span></div><ul><li><div class="node page"><span>Welcome and language</span></div><p>English or Bengali first</p></li><li><div class="node page"><span>Sign in and code</span></div><p>Phone number, four-digit code</p></li><li><div class="node page"><span>Care mode</span></div><p>Patient or caregiver</p></li><li><div class="node page"><span>Profile and waiting</span></div><p>Prepared, then verified</p></li></ul></div>
+    <div class="iac"><div class="node page head"><span>Home</span></div><ul><li><div class="node page"><span>Home</span></div><p>Doses and next dose</p></li><li><div class="node page"><span>Reminder</span></div><p>Full screen, offline</p></li><li><div class="node page"><span>Recorded</span></div><p>Correct a wrong tap</p></li><li><div class="node page"><span>Reminder permission</span></div><p>Notifications and alarm</p></li></ul></div>
+    <div class="iac"><div class="node page head"><span>Files</span></div><ul><li><div class="node page"><span>Files</span></div><p>Search and filter</p></li><li><div class="node page"><span>Add a file</span></div><p>Camera or file picker</p></li><li><div class="node page"><span>File viewer</span></div><p>Zoom the original</p></li></ul></div>
+    <div class="iac"><div class="node page head"><span>Medicines</span></div><ul><li><div class="node page"><span>Medicines</span></div><p>Schedule by time</p></li><li><div class="node page"><span>Edit medicine</span></div><p>Name, dose, meal timing</p></li><li><div class="node page"><span>Pause schedule</span></div><p>With a reason</p></li></ul></div>
+    <div class="iac"><div class="node page head"><span>Family</span></div><ul><li><div class="node page"><span>Family</span></div><p>Status and last sync</p></li><li><div class="node page"><span>Check in</span></div><p>30 minutes</p></li><li><div class="node page"><span>Urgent check-in</span></div><p>45 minutes, Call now</p></li><li><div class="node page"><span>Connections</span></div><p>Members and requests</p></li></ul></div>
+    <div class="iac"><div class="node page head"><span>Settings</span></div><ul><li><div class="node page"><span>Settings</span></div><p>Roles, reminders</p></li><li><div class="node page"><span>Plans</span></div><p>Free and Premium</p></li><li><div class="node page"><span>Payment</span></div><p>Pending and failed</p></li><li><div class="node page"><span>Language</span></div><p>Whole app switches</p></li><li><div class="node page"><span>Help</span></div><p>Lost access, reminders, support</p></li></ul></div>
+  </div>
+</div>
+<p class="after">Caregivers see Home, Files, Medicines, Settings. Patients see Home, Files, Settings. Both roles use the same account and the same plan.</p>
+</div></section>
+
+
+<section class="board light sec" id="wf1"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Wireframes</span></div><div class="grow"><div><h2 class="hd">Wireframes fixed the structure before colour and wording.</h2></div><p class="sub">Mid-fidelity layouts with the real words in place. The key screens of each flow are shown.</p></div>
+<div class="wgrid"><div><span class="wf"><img src="assets/wf/S03.png" alt="Sign in wireframe" width="412" height="915"></span><div class="wcap"><b>Sign in</b><span>Phone number and code only.</span></div></div><div><span class="wf"><img src="assets/wf/S06.png" alt="Care mode wireframe" width="412" height="915"></span><div class="wcap"><b>Care mode</b><span>Two choices, no jargon.</span></div></div><div><span class="wf"><img src="assets/wf/S07.png" alt="Profile wireframe" width="412" height="915"></span><div class="wcap"><b>Profile</b><span>The caregiver prepares it.</span></div></div><div><span class="wf"><img src="assets/wf/S11.png" alt="Home wireframe" width="412" height="915"></span><div class="wcap"><b>Home</b><span>Doses in time order, next dose on top.</span></div></div><div><span class="wf"><img src="assets/wf/S21.png" alt="Reminder wireframe" width="412" height="915"></span><div class="wcap"><b>Reminder</b><span>Later or Taken, very large.</span></div></div><div><span class="wf"><img src="assets/wf/S22.png" alt="Recorded wireframe" width="412" height="915"></span><div class="wcap"><b>Recorded</b><span>Confirm, and a way to correct.</span></div></div><div><span class="wf"><img src="assets/wf/S14.png" alt="Files wireframe" width="412" height="915"></span><div class="wcap"><b>Files</b><span>Search first, then filters.</span></div></div><div><span class="wf"><img src="assets/wf/S15.png" alt="Add a file wireframe" width="412" height="915"></span><div class="wcap"><b>Add a file</b><span>Camera or file picker.</span></div></div></div>
+</div></section>
+
+
+<section class="board mist sec" id="wf2"><div class="in">
+<div class="wgrid" style="margin-top:0"><div><span class="wf"><img src="assets/wf/S17.png" alt="File viewer wireframe" width="412" height="915"></span><div class="wcap"><b>File viewer</b><span>Original opens, zoom in.</span></div></div><div><span class="wf"><img src="assets/wf/S16.png" alt="Medicines wireframe" width="412" height="915"></span><div class="wcap"><b>Medicines</b><span>The schedule, apart from files.</span></div></div><div><span class="wf"><img src="assets/wf/S12.png" alt="Family wireframe" width="412" height="915"></span><div class="wcap"><b>Family</b><span>Last sync and what needs attention.</span></div></div><div><span class="wf"><img src="assets/wf/S24.png" alt="Check in wireframe" width="412" height="915"></span><div class="wcap"><b>Check in</b><span>Calm notice at 30 minutes.</span></div></div><div><span class="wf"><img src="assets/wf/S30.png" alt="Family members wireframe" width="412" height="915"></span><div class="wcap"><b>Family members</b><span>Approval before access.</span></div></div><div><span class="wf"><img src="assets/wf/S29.png" alt="Plan wireframe" width="412" height="915"></span><div class="wcap"><b>Plan</b><span>Billing handled in Google Play.</span></div></div><div><span class="wf"><img src="assets/wf/S27.png" alt="Payment wireframe" width="412" height="915"></span><div class="wcap"><b>Payment</b><span>Pending, never assumed.</span></div></div>
+<div class="wnote"><h3>What the grey stage settled</h3><ul><li><b>One job per screen.</b> The screen name says it.</li><li><b>48dp targets</b> for caregivers, <b>56dp</b> for patients, <b>64dp</b> only for the two reminder choices.</li><li><b>Status in words.</b> Colour comes later and never carries meaning alone.</li><li><b>Patient screens hold less.</b> The caregiver screens hold the detail.</li></ul></div></div>
+</div></section>
+
+
+<section class="board light sec" id="ds"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Design system</span></div><div class="grow"><div><h2 class="hd">One action colour, status written in words and type that fits both scripts.</h2></div><p class="sub">The colours, type and controls behind every screen, in light mode with 48dp, 56dp and 64dp touch targets.</p></div>
+<div class="dsb">
+  <div class="a"><span class="tl">Type</span><div class="big">Aa<span>আ</span></div><p>Inter for English, Noto Sans Bengali for Bengali. Conjuncts stay readable at 140% text size.</p></div>
+  <div class="b"><i style="background:#2457C5;color:#fff">Action<code>#2457C5</code></i><i style="background:#17243A;color:#fff">Text<code>#17243A</code></i><i style="background:#825000;color:#fff">Waiting<code>#825000</code></i><i style="background:#A8071A;color:#fff">Failed<code>#A8071A</code></i></div>
+  <div class="c"><span class="tl" style="color:var(--cobalt)">Controls</span><div class="btn p">Taken</div><div class="btn s">Pause schedule</div><div class="btn d">Unavailable</div></div>
+  <div class="d"><span class="tl" style="color:var(--on-dark);white-space:nowrap">Status in words</span><div class="chips"><i style="background:#EAF0FD;color:#1A3F94">Taken 8:05 AM</i><i style="background:#FFF5DF;color:#825000">Waiting to sync</i><i style="background:#FFF0F0;color:#A8071A">Not confirmed</i></div></div>
+  <div class="e"><span class="tl" style="color:var(--cobalt)">Touch targets</span><div class="ring"><i style="width:48px;height:48px">48</i><i style="width:56px;height:56px">56</i><i style="width:64px;height:64px">64</i></div><div class="rl"><i style="height:12px"></i><i style="height:20px"></i><i style="height:30px"></i><i style="height:44px"></i></div></div>
+  <div class="f"><div><span class="tl" style="color:var(--cobalt)">Scale</span></div><div><b style="font-size:40px">4dp</b><span>Spacing base</span></div><div><b style="font-size:40px">8 / 12</b><span>Control and card radius</span></div><div><b style="font-size:40px">20dp</b><span>Sheet radius</span></div></div>
+</div>
+</div></section>
+
+
+<section class="board tint sec" id="bi"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Language</span></div><div class="grow"><div><h2 class="hd">Every screen is designed in Bengali and English.</h2></div><p class="sub">Switching is one tap and changes nothing else. Both phones show the patient app.</p></div>
+<div class="lg">
+  <div class="side bnc"><div class="spec">আজকের ডোজ</div><div><b>Bengali</b><p>Noto Sans Bengali with generous line height, chosen so conjunct letters stay clear at large text sizes.</p></div></div>
+  <div class="duo"><span class="ph" style="--w:250px"><img src="assets/ui/S11b.png" alt="Home screen in Bengali" width="412" height="915"></span><span class="ph" style="--w:250px"><img src="assets/ui/S11.png" alt="Home screen in English" width="412" height="915"></span></div>
+  <div class="side r"><div class="spec">Today's dose</div><div><b>English</b><p>Inter with plain, short sentences. The same layout holds when text is scaled up to 140%.</p></div></div>
+</div>
+<div class="lgrow"><div><b>Both from the start</b>Bengali is designed with the English, never translated afterwards.</div><div><b>Plain Bangladeshi wording</b>Short sentences, reviewed one message at a time.</div><div><b>Large text layouts</b>Key screens tested at 320px width and 200% text size.</div><div><b>One tap to switch</b>The language setting changes every screen at once.</div></div>
+</div></section>
+
+
+<section class="board tint sec" id="w2u"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Design story</span></div><div class="grow"><div><h2 class="hd">The same layout became the final UI through colour, status and wording.</h2></div><p class="sub">Files, Medicines and Family, before and after. The structure stayed and the system did the rest.</p></div>
+<div class="w2u">
+<div class="w2c"><div class="pair"><span class="wf"><img src="assets/wf/S14.png" alt="Files wireframe" width="412" height="915"></span><i class="ar"></i><span class="ph" style="--w:178px"><img src="assets/ui/S14.png" alt="Files final" width="412" height="915"></span></div><h3>Files</h3><ul><li><b>Added.</b> Blue for the add action and the selected tab, with doctor and date written on every file.</li><li><b>Kept.</b> Search first, filters second.</li></ul></div>
+<div class="w2c"><div class="pair"><span class="wf"><img src="assets/wf/S16.png" alt="Medicines wireframe" width="412" height="915"></span><i class="ar"></i><span class="ph" style="--w:178px"><img src="assets/ui/S16.png" alt="Medicines final" width="412" height="915"></span></div><h3>Medicines</h3><ul><li><b>Added.</b> A tinted rule note and a blue primary action, with the selected tab marked.</li><li><b>Kept.</b> The schedule stays apart from files.</li></ul></div>
+<div class="w2c"><div class="pair"><span class="wf"><img src="assets/wf/S12.png" alt="Family wireframe" width="412" height="915"></span><i class="ar"></i><span class="ph" style="--w:178px"><img src="assets/ui/S12.png" alt="Family final" width="412" height="915"></span></div><h3>Family</h3><ul><li><b>Added.</b> A waiting tone for Not confirmed and a tinted last sync line.</li><li><b>Kept.</b> Last sync and the dose that needs attention stay at the top.</li></ul></div>
+</div>
+</div></section>
+
+
+<section class="board light stair sec" id="u1"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>UI design</span></div><div class="grow"><div><h2 class="hd">A new user signs in with a code and reaches a shared Home.</h2></div><p class="sub">Language comes first, sign in uses a code, and the caregiver prepares the parent profile.</p></div>
+<div style="margin-top:64px"><div class="stage " style="background:#2457C5;--n:5;--pw:214px"><div class="sgrid" style="--n:5"><div class="col "><span class="ph" style="--w:214px"><img src="assets/ui/S01.png" alt="Splash" width="412" height="915"></span></div><div class="col up"><span class="ph" style="--w:214px"><img src="assets/ui/S02.png" alt="Welcome" width="412" height="915"></span></div><div class="col "><span class="ph" style="--w:214px"><img src="assets/ui/S03.png" alt="Sign in" width="412" height="915"></span></div><div class="col up"><span class="ph" style="--w:214px"><img src="assets/ui/S06.png" alt="Care mode" width="412" height="915"></span></div><div class="col "><span class="ph" style="--w:214px"><img src="assets/ui/S07.png" alt="Profile" width="412" height="915"></span></div></div></div><div class="scaps" style="--n:5"><div><i>Start</i><b>Splash</b><span>One mark, one promise.</span></div><div><i>Start</i><b>Welcome</b><span>Language first.</span></div><div><i>Account</i><b>Sign in</b><span>A code, no password.</span></div><div><i>Role</i><b>Care mode</b><span>Patient or caregiver.</span></div><div><i>Parent</i><b>Profile</b><span>Prepared by the caregiver.</span></div></div></div>
+</div></section>
+
+
+<section class="board int rev" id="intB"><div class="p" role="img" aria-label="An older man holds a phone at his bedside" style="background-image:url(assets/c4-bedside-patient.jpg);background-position:50% 42%;background-size:cover"></div><div class="t"><q>The reminder rings like a call, <span>and the parent answers it.</span></q><p>The reminder rings like a call. The answer is written on the phone and shared with the family when it syncs.</p><span class="role">Patient app · Reminder</span></div></section>
+
+
+<section class="board tint sec" id="u2"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>UI design</span></div><div class="grow"><div><h2 class="hd">Taken and Later answer the dose, and the family hears about it.</h2></div><p class="sub">Both phones show the patient app. The family sees what happened on their own phone.</p></div>
+<div class="anno">
+  <div class="side">
+    <div><span class="t">Reminder</span><b>Taken is filled, wider and sits on the right</b><p>Both buttons are 64dp tall and Taken takes 60 percent of the row. The filled one is the answer, so a shaky thumb still finds it.</p></div>
+    <div><span class="t">Reminder</span><b>Later is an outline button</b><p>Postponing is allowed and is never styled as a failure.</p></div>
+  </div>
+  <div class="stg"><span class="ph" style="--w:300px"><img src="assets/ui/S21.png" alt="Reminder screen" width="412" height="915"></span><span class="ph" style="--w:300px"><img src="assets/ui/S22.png" alt="Recorded screen" width="412" height="915"></span></div>
+  <div class="side">
+    <div><span class="t">Recorded</span><b>The answer is written down</b><p>It says what was saved and when, and offers Wrong record if the tap was a mistake.</p></div>
+    <div><span class="t">Offline</span><b>Works without a network</b><p>The reminder rings locally and syncs to the family later.</p></div>
+  </div>
+</div>
+</div></section>
+
+
+<section class="board int rev" id="intD"><div class="p" role="img" aria-label="A phone leaning on books showing the files screen" style="background-image:url(assets/c13-shelf.jpg);background-position:50% 50%;background-size:cover"></div><div class="t"><q>A prescription is photographed once <span>and found by doctor and date.</span></q><p>At a clinic or at home, the family finds the paper they need without scrolling back through messages.</p><span class="role">Caregiver app · Files</span></div></section>
+
+
+<section class="board mist sec" id="u3"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>UI design</span></div><div class="grow"><div><h2 class="hd">A prescription is found by who wrote it and when.</h2></div><p class="sub">Handwriting stays a photo. Medicines are a separate list. The doctor and date filters are designed ahead for MVP 2.</p></div>
+<div class="split">
+  <ol>
+    <li><b>Search, then filter</b><p>Doctor, category and date sit on one screen, the way a clinic asks for papers.</p></li>
+    <li><b>Add from camera or files</b><p>The photo stays as the original. Nothing is retyped without the caregiver's say.</p></li>
+    <li><b>Zoom the original</b><p>The viewer keeps its actions inside the screen on small phones.</p></li>
+  </ol>
+  <div class="fan"><span class="ph" style="--w:228px"><img src="assets/ui/S14.png" alt="Files screen" width="412" height="915"></span><span class="ph" style="--w:228px"><img src="assets/ui/S15.png" alt="Add a file screen" width="412" height="915"></span><span class="ph" style="--w:228px"><img src="assets/ui/S17.png" alt="File viewer screen" width="412" height="915"></span></div>
+</div>
+</div></section>
+
+
+<section class="board int" id="intF"><div class="t"><q>The prescription is open on the phone <span>when the doctor asks.</span></q><p>Files opens the original photo with Zoom, so a clinic visit does not depend on a chat thread or a paper folder.</p><span class="role">Caregiver app · File viewer</span></div><div class="p" role="img" aria-label="Hands hold a phone showing a prescription in a clinic waiting room" style="background-image:url(assets/c10-clinic.jpg);background-position:50% 45%;background-size:cover"></div></section>
+
+
+<section class="board dark sec" id="esc"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Design decision</span></div><div class="grow"><div><h2 class="hd">When nobody answers, the family is told in two steps.</h2></div><p class="sub">Later only moves the reminder. The 30 and 45 minute checks keep counting from the scheduled time, and it never reads as an accusation.</p></div>
+<div class="esc3">
+  <div><b>0<small>min</small></b><h3>The reminder rings</h3><p><i>Patient</i>Full screen, like an incoming call. It works with no internet.</p><p><i>Family</i>Nothing yet.</p></div>
+  <div><b>30<small>min</small></b><h3>A calm notice</h3><p><i>Patient</i>The reminder stays on screen.</p><p><i>Family</i>Not confirmed, with the last sync time. It says silence is not proof.</p></div>
+  <div><b>45<small>min</small></b><h3>An urgent check-in</h3><p><i>Patient</i>The reminder stays on screen.</p><p><i>Family</i>A red alert with Call now. The app never calls by itself.</p></div>
+</div>
+</div></section>
+
+
+<section class="board int" id="intE"><div class="t"><q>A calm notice reaches the caregiver <span>on the way to work.</span></q><p>At 30 minutes the app says no answer has arrived and that silence alone does not prove a missed dose. Calling is the caregiver's choice.</p></div><div class="p" role="img" aria-label="A woman on a metro train looks down at her phone" style="background-image:url(assets/c11-metro.jpg);background-position:50% 40%;background-size:cover"></div></section>
+
+
+<section class="board dark sec" id="u4"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>UI design</span></div><div class="grow"><div><h2 class="hd">Each alert says what is known and what to do next.</h2></div><p class="sub">A calm notice first. An alert only if the silence continues.</p></div>
+<div style="margin-top:64px"><div class="stage " style="background:#2457C5;--n:4;--pw:270px"><div class="sgrid" style="--n:4"><div class="col "><span class="ph" style="--w:270px"><img src="assets/ui/S12.png" alt="Family" width="412" height="915"></span></div><div class="col up"><span class="ph" style="--w:270px"><img src="assets/ui/S24.png" alt="Check in" width="412" height="915"></span></div><div class="col "><span class="ph" style="--w:270px"><img src="assets/ui/S24u.png" alt="Urgent check-in" width="412" height="915"></span></div><div class="col up"><span class="ph" style="--w:270px"><img src="assets/ui/S30.png" alt="Family members" width="412" height="915"></span></div></div></div><div class="scaps" style="--n:4"><div><i>Caregiver</i><b>Family</b><span>Last sync time first.</span></div><div><i>30 minutes</i><b>Check in</b><span>Silence is not proof.</span></div><div><i>45 minutes</i><b>Urgent check-in</b><span>Call now. Never automatic.</span></div><div><i>Caregiver</i><b>Family members</b><span>Approval before access.</span></div></div></div>
+</div></section>
+
+
+<section class="board light sec" id="u5"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>UI design</span></div><div class="grow"><div><h2 class="hd">Premium is optional and states what is true.</h2></div><p class="sub">A pending purchase says what is true. Language changes everything at once.</p></div>
+<div class="fanp"><span class="ph" style="--w:268px"><img src="assets/ui/S29.png" alt="Premium screen" width="412" height="915"></span><span class="ph" style="--w:268px"><img src="assets/ui/S27.png" alt="Payment screen" width="412" height="915"></span><span class="ph" style="--w:268px"><img src="assets/ui/S28.png" alt="Settings screen" width="412" height="915"></span><span class="ph" style="--w:268px"><img src="assets/ui/S31.png" alt="Language screen" width="412" height="915"></span></div>
+<div class="scaps2"><div><i>Plan</i><b>Premium</b><span>Billing is managed in Google Play.</span></div><div><i>Plans</i><b>Payment</b><span>Pending, never assumed.</span></div><div><i>Settings</i><b>Settings</b><span>One list.</span></div><div><i>Settings</i><b>Language</b><span>English or Bengali.</span></div></div>
+</div></section>
+
+
+<section class="board tint sec" id="stM"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>States</span></div><div class="grow"><div><h2 class="hd">Loading, empty, error and offline each say what to do next.</h2></div><p class="sub">The file holds twelve states. These four show the pattern: what is known, what is not, and the one next step.</p></div>
+<div class="stm">
+<div class="c"><span class="k ">Loading</span><span class="ph" style="--w:270px"><img src="assets/ui/ST_load_today.png" alt="Placeholders keep the layout" width="412" height="915"></span><b>Placeholders keep the layout</b><span class="x">Dose status is not claimed before it is known.</span></div>
+<div class="c"><span class="k ">Empty</span><span class="ph" style="--w:270px"><img src="assets/ui/ST_empty_files.png" alt="One clear next step" width="412" height="915"></span><b>One clear next step</b><span class="x">An empty list says why and offers Add file.</span></div>
+<div class="c"><span class="k e">Error</span><span class="ph" style="--w:270px"><img src="assets/ui/ST_err_upload.png" alt="The draft is kept" width="412" height="915"></span><b>The draft is kept</b><span class="x">The failure is named and the work is not lost.</span></div>
+<div class="c"><span class="k ">Offline</span><span class="ph" style="--w:270px"><img src="assets/ui/ST_off_recorded.png" alt="Recorded on the phone" width="412" height="915"></span><b>Recorded on the phone</b><span class="x">Sync is pending, not lost.</span></div>
+</div>
+</div></section>
+
+
+<section class="board dark sec" id="dash2"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Caregiver dashboard</span></div><div class="grow"><div><h2 class="hd">One screen answers three questions.</h2></div><p class="sub">Did the doses happen, does anyone need a call, and what is on the plan.</p></div>
+<div style="margin-top:64px;border-radius:20px;overflow:hidden;background:#DCE6FB;padding:48px"><img src="assets/dashboard.png" alt="Dashboard overview screen" style="display:block;width:100%;height:auto;border-radius:12px"></div>
+<div class="scaps" style="--n:3;margin-top:40px">
+  <div><i>Top row</i><b>Today in four numbers</b><span>Doses, taken, not confirmed and the next dose.</span></div>
+  <div><i>Right column</i><b>The check-in, with its steps</b><span>0, 30 and 45 minutes, with the current step marked.</span></div>
+  <div><i>Bottom row</i><b>Week, files, family and plan</b><span>Counts only. No diagnosis, chat or medicine ordering.</span></div>
+</div>
+</div></section>
+
+
+<section class="board light sec" id="dash1"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Caregiver dashboard</span></div><div class="grow"><div><h2 class="hd">The same care picture, on a desktop.</h2></div><p class="sub">Tanvir checks the doses from his office laptop. The dashboard shows the same states as the app, in the same words.</p></div>
+<div style="margin-top:64px;border-radius:20px;overflow:hidden"><img src="assets/c6-laptop.jpg" alt="Aastha caregiver dashboard on a laptop" style="display:block;width:100%;height:780px;object-fit:cover;object-position:50% 46%"></div>
+</div></section>
+
+
+<section class="board light sec" id="learn"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Design review</span></div><div class="grow"><div><h2 class="hd">Three review findings changed the design.</h2></div><p class="sub">A heuristic evaluation and a persona test ran on the finished screens. Each change is shown against the earlier version.</p></div>
+<div class="lrn2">
+  <div><div class="ba"><figure><img class="bef" src="assets/before-S21.png" alt="Earlier reminder screen" width="200" height="445"><figcaption>Before</figcaption></figure><figure><span class="ph" style="--w:190px"><img src="assets/ui/S21.png" alt="Current reminder screen" width="412" height="915"></span><figcaption>After</figcaption></figure></div>
+  <div class="txt"><small class="k">Heuristic 10 · Help · Patient app</small><b>The reminder gained Later and Call Tanvir</b><p>Taken and Later now sit side by side, and Call Tanvir gives an unsure parent a direct way to reach the family. The extra care card was removed so only the dose remains.</p></div></div>
+  <div><div class="ba"><figure><img class="bef" src="assets/before-S11.png" alt="Earlier Home screen" width="200" height="445"><figcaption>Before</figcaption></figure><figure><span class="ph" style="--w:190px"><img src="assets/ui/S11.png" alt="Current Home screen" width="412" height="915"></span><figcaption>After</figcaption></figure></div>
+  <div class="txt"><small class="k">Heuristic 4 · Consistency · Patient app</small><b>The Home screen now matches the Android phone</b><p>Signal, Wi-Fi and battery replace the iOS style clock. The care card is gone and the first tab is called Home.</p></div></div>
+  <div><div class="bxs"><div class="bx b"><small>Before</small>The 30 and 45 minute alerts sat in Release 2, so the first release had no answer to a missed dose.</div><div class="bx a"><small>After</small>Both alerts are in MVP 1. MVP 2 holds iOS, the home widget, doctor and date filters and meal-timing guidance. Those screens are already designed in Figma, ahead of the first build.</div></div>
+  <div class="txt"><small class="k">Persona test · Product manager</small><b>The 30 minute alert moved into MVP 1</b><p>The release line was unclear. It now separates what ships first from what waits.</p></div></div>
+</div>
+</div></section>
+
+
+<section class="board light rvw sec" id="review"><div class="in">
+<div class="mast"><img src="assets/aastha-app-icon.svg" alt="" width="28" height="28"><b>Aastha</b><span>Design review</span></div><div class="grow"><div><h2 class="hd">Review found three problems, and all three are fixed.</h2></div><p class="sub">A heuristic evaluation and three persona lenses ran on the finished screens.</p></div>
+<div class="sgm"><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="n"></i></div>
+<div class="nums"><div><b>6</b><span>Passed</span></div><div><b>3</b><span>Fixed after review</span></div><div><b>1</b><span>Next iteration</span></div></div>
+<div class="hg">
+<div class="h "><small><span>01</span><span>Pass</span></small><b>System status</b><p>Last sync time and written status chips.</p></div>
+<div class="h f"><small><span>02</span><span>Fixed</span></small><b>Real world match</b><p>An extra care card was removed from the reminder.</p></div>
+<div class="h "><small><span>03</span><span>Pass</span></small><b>User control</b><p>Wrong record corrects a mistaken Taken.</p></div>
+<div class="h f"><small><span>04</span><span>Fixed</span></small><b>Consistency</b><p>An Android status bar replaces the iOS style clock.</p></div>
+<div class="h "><small><span>05</span><span>Pass</span></small><b>Error prevention</b><p>Taken is filled and wider, Later is an outline.</p></div>
+<div class="h "><small><span>06</span><span>Pass</span></small><b>Recognition</b><p>Time, medicine and meal timing share one card.</p></div>
+<div class="h "><small><span>07</span><span>Pass</span></small><b>Efficiency</b><p>Files filters by doctor, category and date.</p></div>
+<div class="h f"><small><span>08</span><span>Fixed</span></small><b>Minimal design</b><p>Plans compares Free and Premium in one table.</p></div>
+<div class="h "><small><span>09</span><span>Pass</span></small><b>Error recovery</b><p>The 30 minute notice says silence is not proof.</p></div>
+<div class="h f"><small><span>10</span><span>Fixed</span></small><b>Help</b><p>The reminder gains Later and Call Tanvir.</p></div>
+</div>
+<div class="ln3">
+  <div><small>Confused first-time viewer</small><b>Missing role, scope and outcome.</b><p>Added MVP, information architecture and user flow boards before any screen.</p></div>
+  <div><small>Skeptical engineer</small><b>Missing system UI and states.</b><p>Android status bar on every phone, with Recorded, Check in, Urgent and Payment states shown.</p></div>
+  <div><small>Impatient product manager</small><b>Missing the release line and the gate.</b><p>MVP 1, MVP 2 and Not planned are separate, with the path from test to pilot to iOS.</p></div>
+</div>
+</div></section>
+
+
+<section class="board close" id="b18">
+  <div class="shot" role="img" aria-label="Two Android phones showing the medicines and files screens"></div>
+  <h2>Medicine care, shared across the family.</h2>
+  <p>Thank you for reading. Aastha is a product design case study by Ahasanul Karim Khan.</p>
+  <div class="who"><b>Ahasanul Karim Khan</b>Product designer · Dhaka</div>
+  <div class="foot">Aastha is a design concept, not a launched product. Research summaries, personas, portraits and all financial figures are illustrative planning material.</div>
+</section>
+</body>
+</html>
