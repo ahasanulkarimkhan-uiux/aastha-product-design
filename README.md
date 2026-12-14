@@ -34,7 +34,7 @@ Aastha gives each person a different job. Rafiqul gets a large, quiet reminder w
 ![Problem: three gaps between a parent's pills and the family who worry about them](assets/boards/03-problem.jpg)
 ![Research: eight conversations produced four patterns](assets/boards/04-research.jpg)
 ![Personas: Tanvir and Rafiqul share one routine and need two different screens](assets/boards/05-personas.jpg)
-![A dose is due at 2 PM while the family is at work](assets/boards/06-scene-caregiver-at-work.jpg)
+![The Home screen on an Android phone held in hand](assets/boards/06-mockup-home-in-hand.jpg)
 
 ## Strategy and scope
 
@@ -43,48 +43,48 @@ Aastha gives each person a different job. Rafiqul gets a large, quiet reminder w
 ![Pricing: the yearly plan saves 489 taka, so it leads](assets/boards/09-pricing.jpg)
 ![Business model: the caregiver pays and the parent keeps the free reminder](assets/boards/10-business-model.jpg)
 ![Value and revenue: Premium is sold on family sync, not on access to records](assets/boards/11-value-and-revenue.jpg)
-![The pill box stays on the table while the record lives on the phone](assets/boards/12-scene-pill-box.jpg)
-![Financial model: about 4,430 paying families cover the running cost](assets/boards/13-financial-model.jpg)
+![Financial model: about 4,430 paying families cover the running cost](assets/boards/12-financial-model.jpg)
+![The Family screen on a phone glowing in the dark](assets/boards/13-mockup-family-glow.jpg)
 ![MVP 1: one question shaped the MVP](assets/boards/14-mvp-1.jpg)
 ![MVP 2: from MVP to launch, test on Android, pilot, then iOS](assets/boards/15-mvp-2.jpg)
 ![Roadmap: Android first, iOS in the next release](assets/boards/16-roadmap.jpg)
 ![Four targets to test after launch](assets/boards/17-targets.jpg)
+![The Files screen on a foldable Android phone](assets/boards/18-mockup-files-foldable.jpg)
 
 ## Structure
 
-![User flow: caregiver and patient journeys meet at the check-in](assets/boards/18-user-flow.jpg)
-![Information architecture: six screen groups share one account for two roles](assets/boards/19-information-architecture.jpg)
-![Wireframes fixed the structure before colour and wording](assets/boards/20-wireframes-1.jpg)
-![Wireframes, second set](assets/boards/21-wireframes-2.jpg)
+![User flow: caregiver and patient journeys meet at the check-in](assets/boards/19-user-flow.jpg)
+![Information architecture: six screen groups share one account for two roles](assets/boards/20-information-architecture.jpg)
+![Wireframes fixed the structure before colour and wording](assets/boards/21-wireframes-1.jpg)
+![Wireframes, second set](assets/boards/22-wireframes-2.jpg)
 
 ## Design system and language
 
-![Design system: one action colour, status written in words and type that fits both scripts](assets/boards/22-design-system.jpg)
-![Every screen is designed in Bengali and English](assets/boards/23-bengali-and-english.jpg)
-![The same layout became the final UI through colour, status and wording](assets/boards/24-wireframe-to-ui.jpg)
+![Design system: one action colour, status written in words and type that fits both scripts](assets/boards/23-design-system.jpg)
+![Every screen is designed in Bengali and English](assets/boards/24-bengali-and-english.jpg)
+![The same layout became the final UI through colour, status and wording](assets/boards/25-wireframe-to-ui.jpg)
 
 ## Key screens
 
-![Onboarding: a new user signs in with a code and reaches a shared Home](assets/boards/25-onboarding.jpg)
-![The reminder rings like a call, and the parent answers it](assets/boards/26-scene-reminder.jpg)
-![Taken and Later answer the dose, and the family hears about it](assets/boards/27-reminder-response.jpg)
-![A prescription is photographed once and found by doctor and date](assets/boards/28-scene-prescription.jpg)
+![Onboarding: a new user signs in with a code and reaches a shared Home](assets/boards/26-onboarding.jpg)
+![The Reminder screen on an Android phone on a desk](assets/boards/27-mockup-reminder-desk.jpg)
+![Taken and Later answer the dose, and the family hears about it](assets/boards/28-reminder-response.jpg)
 ![A prescription is found by who wrote it and when](assets/boards/29-prescription-search.jpg)
-![The prescription is open on the phone when the doctor asks](assets/boards/30-scene-doctor-visit.jpg)
+![The Reminder screen on an Android phone over dark stone](assets/boards/30-mockup-reminder-stones.jpg)
 ![Escalation: when nobody answers, the family is told in two steps](assets/boards/31-escalation.jpg)
-![A calm notice reaches the caregiver on the way to work](assets/boards/32-scene-caregiver-alert.jpg)
-![Each alert says what is known and what to do next](assets/boards/33-urgent-alert.jpg)
-![Premium is optional and states what is true](assets/boards/34-premium-plans.jpg)
-![Loading, empty, error and offline states each say what to do next](assets/boards/35-screen-states.jpg)
+![Each alert says what is known and what to do next](assets/boards/32-urgent-alert.jpg)
+![Premium is optional and states what is true](assets/boards/33-premium-plans.jpg)
+![Loading, empty, error and offline states each say what to do next](assets/boards/34-screen-states.jpg)
+![The caregiver dashboard on a laptop](assets/boards/35-mockup-dashboard-laptop.jpg)
 ![Dashboard: one screen answers three questions](assets/boards/36-dashboard-design.jpg)
-![The same care picture on a desktop](assets/boards/37-dashboard-desktop.jpg)
+![The caregiver dashboard on a laptop over a metal bench](assets/boards/37-mockup-dashboard-bench.jpg)
 
 ## Review
 
 ![Three review findings changed the design](assets/boards/38-review-changes.jpg)
 ![Review found three problems, and all three are fixed](assets/boards/39-review-scorecard.jpg)
 
-![Medicine care, shared across the family](assets/boards/40-closing.jpg)
+![Thank you](assets/boards/40-closing.jpg)
 
 ## Tags
 
